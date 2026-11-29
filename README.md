@@ -78,6 +78,21 @@ same way it drives core's own.
 | Oban | `~> 2.20` |
 | MDEx | `~> 0.13` |
 
+### Content-Security-Policy
+
+The pages work under a host policy that allows inline code by nonce only.
+This needs PhoenixKit 3.10.0 or later and its `csp_nonce_assign_key` setting
+(core's `guides/content-security-policy.md`); nothing is configured here. On
+an older core the pages render as before, without nonces.
+
+The editors' e-mail previews are covered too: the `<style>` blocks of a
+previewed message get the page's nonce, in the preview only, never in mail
+that is sent. A message containing `<script`, `<svg`, `<math`, `<iframe`,
+`<frame`, `<object`, `<embed`, `<select` or `<template` previews without its
+`<style>` blocks under such a policy; the sent mail is not affected. Style
+sheets and fonts from origins the policy does not allow stay blocked in the
+preview.
+
 ## Architecture
 
 PhoenixKit Newsletters implements the `PhoenixKit.Module` behaviour and plugs into the host PhoenixKit app. It depends on the host for Repo, Mailer, Endpoint, Users, and Settings.

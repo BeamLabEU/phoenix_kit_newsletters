@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.11.0 - 2026-11-29
+
+No migration. Nothing changes for a host without a nonce Content-Security-Policy.
+
+### Added
+
+- **The pages work under a Content-Security-Policy that allows inline code by nonce only.** This needs PhoenixKit core 3.10.0 or later and its `csp_nonce_assign_key` setting; nothing is configured in this module. The preference center keeps the page's nonce after its socket connects, as the admin pages do through core. On an older core the pages render as before, without nonces.
+
+### Fixed
+
+- **The e-mail previews in the broadcast and layout editors lost their `<style>` blocks under a nonce policy.** A preview frame inherits the page's policy, which refused the styles of the previewed message. They now carry the page's nonce, in the preview only: mail that is sent or stored never does. A message containing `<script`, `<svg`, `<math`, `<iframe`, `<frame`, `<object`, `<embed`, `<select` or `<template` still previews without its `<style>` blocks under such a policy, and a style sheet or font from an origin the policy does not allow stays blocked there. The sent mail is not affected.
+
 ## 0.10.0 - 2026-11-15
 
 No migration. The admin lists now show 25 rows by default instead of 50, and the verification page writes its roles differently in the URL.
