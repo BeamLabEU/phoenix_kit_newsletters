@@ -267,6 +267,7 @@ defmodule PhoenixKit.Newsletters.Web.BroadcastEditor do
         {:noreply,
          socket
          |> assign(:broadcast, broadcast)
+         |> assign_edit_titles(broadcast)
          |> assign(:sending, true)
          |> patch_to_draft(broadcast)}
 
@@ -274,6 +275,28 @@ defmodule PhoenixKit.Newsletters.Web.BroadcastEditor do
         {:noreply, save_refused(socket, reason)}
     end
   end
+
+  # An edit page names the draft: the header shows its subject (linked to the
+  # broadcast's own page), the browser tab "Edit <subject>", and the trail
+  # stops at the list. Re-run after a save, which may have changed the subject.
+  defp assign_edit_titles(socket, broadcast) do
+    name = present(broadcast.subject) || gettext("Untitled")
+
+    socket
+    |> assign(:page_title, gettext("Edit %{name}", name: name))
+    |> assign(:page_heading, name)
+    |> assign(:page_heading_path, Paths.broadcast_show(broadcast.uuid))
+    |> assign(:page_crumbs, [])
+  end
+
+  defp present(value) when is_binary(value) do
+    case String.trim(value) do
+      "" -> nil
+      _ -> value
+    end
+  end
+
+  defp present(_value), do: nil
 
   defp patch_to_draft(%{assigns: %{live_action: :new}} = socket, broadcast),
     do: push_patch(socket, to: Paths.broadcast_edit(broadcast.uuid))
@@ -395,13 +418,7 @@ defmodule PhoenixKit.Newsletters.Web.BroadcastEditor do
     socket
     |> assign(:crm_lists, crm_lists)
     |> assign(:templates, templates)
-    |> assign(:page_title, gettext("Edit"))
-    |> assign(:page_crumbs, [
-      %{
-        label: broadcast.subject,
-        path: Paths.broadcast_show(broadcast.uuid)
-      }
-    ])
+    |> assign_edit_titles(broadcast)
     |> assign(:broadcast, broadcast)
     |> assign(:subject, broadcast.subject || "")
     |> assign(:source_type, broadcast.source_type)

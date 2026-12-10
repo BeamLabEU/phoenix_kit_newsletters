@@ -100,6 +100,26 @@ defmodule PhoenixKit.Newsletters.Web.LayoutEditorTest do
       assert Layouts.list_layouts() == []
     end
 
+    test "an edit page names the layout in the header and the tab, with no record crumb" do
+      {:ok, layout} =
+        Layouts.create_layout(%{"name" => "monthly", "html_body" => %{"en" => "{{{content}}}"}})
+
+      socket = mounted(LayoutEditor, %{"id" => layout.uuid})
+
+      assert socket.assigns.page_title == "Edit monthly"
+      assert socket.assigns.page_heading == "monthly"
+      refute socket.assigns[:page_heading_path]
+      refute socket.assigns[:page_crumbs]
+      assert socket.assigns.page_subtitle == nil
+    end
+
+    test "a new layout has no page heading" do
+      socket = mounted(LayoutEditor, %{})
+
+      assert socket.assigns.page_title == "New layout"
+      refute socket.assigns[:page_heading]
+    end
+
     test "editing keeps languages the site does not offer" do
       {:ok, layout} =
         Layouts.create_layout(%{
