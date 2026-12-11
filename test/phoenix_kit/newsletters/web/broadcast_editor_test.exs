@@ -644,6 +644,25 @@ defmodule PhoenixKit.Newsletters.Web.BroadcastEditorTest do
       assert updated.redirected == nil
     end
 
+    test "a draft names itself in the header and the tab, with no record crumb" do
+      broadcast = persisted()
+
+      assert {:noreply, updated} = open_for_edit(broadcast.uuid)
+      assert updated.assigns.page_title == "Edit Original"
+      assert updated.assigns.page_heading == "Original"
+      assert updated.assigns.page_heading_path == Paths.broadcast_show(broadcast.uuid)
+      assert updated.assigns.page_crumbs == []
+    end
+
+    test "a draft with a blank subject is titled Untitled, never \"Edit \"" do
+      broadcast = persisted()
+      Repo.update_all(from(b in Broadcast, where: b.uuid == ^broadcast.uuid), set: [subject: " "])
+
+      assert {:noreply, updated} = open_for_edit(broadcast.uuid)
+      assert updated.assigns.page_title == "Edit Untitled"
+      assert updated.assigns.page_heading == "Untitled"
+    end
+
     test "an id that is not a uuid is reported, not crashed on" do
       assert {:noreply, updated} = open_for_edit("garbage")
       assert updated.assigns.flash["error"] =~ "not found"

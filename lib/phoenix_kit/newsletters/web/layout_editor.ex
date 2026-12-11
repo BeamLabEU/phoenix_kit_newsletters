@@ -84,8 +84,7 @@ defmodule PhoenixKit.Newsletters.Web.LayoutEditor do
 
         {:noreply,
          socket
-         |> assign(:page_title, gettext("Edit"))
-         |> assign(:page_subtitle, layout.name)
+         |> assign_edit_titles(layout)
          |> assign(:edited_layout, layout)
          |> assign(:name, layout.name)
          |> assign_tabs(
@@ -106,6 +105,25 @@ defmodule PhoenixKit.Newsletters.Web.LayoutEditor do
      socket
      |> assign_tabs(tabs, %{empty | "html_body" => %{key => starter_html()}})
      |> assign_preview()}
+  end
+
+  # An edit page names the layout: the header shows its name, the browser
+  # tab "Edit <name>". A layout has no page of its own, so the name is not a
+  # link. A save leaves the page, so the name cannot go stale here.
+  defp assign_edit_titles(socket, layout) do
+    # The name the layouts list leads with (the display name in this
+    # locale), not the machine name.
+    shown = Layout.display_name(layout, socket.assigns[:current_locale])
+
+    name =
+      case shown && String.trim(shown) do
+        blank when blank in [nil, ""] -> gettext("Untitled")
+        _ -> shown
+      end
+
+    socket
+    |> assign(:page_title, gettext("Edit %{name}", name: name))
+    |> assign(:page_heading, name)
   end
 
   @impl true
