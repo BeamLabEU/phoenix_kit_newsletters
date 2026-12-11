@@ -27,8 +27,8 @@ defmodule PhoenixKit.Newsletters.Web.PreviewCSPTest do
   The editors' previews, through a real request, under a page nonce.
 
   The nonce is set the way core's `on_mount` sets it in a LiveView process. A
-  core without `PhoenixKitWeb.CSP` (older than this module's CSP support needs)
-  has no nonce to give, and the preview is then the markup as it was.
+  core without `PhoenixKitWeb.CSP.stamp_styles/1` (before 3.11) cannot stamp it,
+  and the preview is then the markup as it was.
   """
 
   use PhoenixKitNewsletters.DataCase, async: false
@@ -64,9 +64,10 @@ defmodule PhoenixKit.Newsletters.Web.PreviewCSPTest do
 
   # The `<style>` opening tag as the preview's `srcdoc` attribute carries it.
   defp expected_style_tag do
-    if Code.ensure_loaded?(PhoenixKitWeb.CSP),
-      do: "&lt;style nonce=&quot;n0nce&quot;&gt;",
-      else: "&lt;style&gt;"
+    if Code.ensure_loaded?(PhoenixKitWeb.CSP) and
+         function_exported?(PhoenixKitWeb.CSP, :stamp_styles, 1),
+       do: "&lt;style nonce=&quot;n0nce&quot;&gt;",
+       else: "&lt;style&gt;"
   end
 
   defp srcdoc(html) do
