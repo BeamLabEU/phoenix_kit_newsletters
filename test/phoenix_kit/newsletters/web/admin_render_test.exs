@@ -55,6 +55,24 @@ defmodule PhoenixKit.Newsletters.Web.AdminRenderTest do
     refute html =~ ~r{<select[^>]*phx-change}
   end
 
+  # A `{...}` spread on a component turns LiveView's change tracking off for the
+  # call. On the layout that sends the whole admin chrome again on every event,
+  # and the editors have one per keystroke.
+  test "no admin page passes the layout a spread" do
+    layouts =
+      for path <- Path.wildcard("lib/**/*.heex"),
+          [tag] <-
+            Regex.scan(
+              ~r/^<(?:PhoenixKitWeb\.[\w.]+\.app_layout|\.edit_layout)\b.*?^>/ms,
+              File.read!(path)
+            ),
+          do: {path, tag}
+
+    assert Enum.count(layouts, fn {_path, tag} -> tag =~ "page_heading" end) == 2
+
+    assert [] == for({path, tag} <- layouts, tag =~ ~r/^\s*\{/m, do: path)
+  end
+
   test "the layouts status filter is a form" do
     assert_filter_in_form(render_page(LayoutsIndex, %{}), "layouts-status-filter")
   end

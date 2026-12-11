@@ -35,8 +35,14 @@ defmodule PhoenixKit.Newsletters.Web.LayoutEditor do
   alias PhoenixKit.Newsletters.Web.LanguageOptions
   alias PhoenixKit.Settings
   alias PhoenixKit.Utils.Routes
+  alias PhoenixKitWeb.Components.LayoutWrapper
 
   @fields ~w(display_name subject html_body text_body)
+
+  # Core's layout as a plain call, for `page_heading`: a core before that attribute
+  # warns about it on `<LayoutWrapper.app_layout>`, and a `{...}` spread there turns
+  # change tracking off, sending the whole admin chrome again on every keystroke.
+  defp edit_layout(assigns), do: LayoutWrapper.app_layout(assigns)
 
   @impl true
   def mount(_params, _session, socket) do
@@ -111,15 +117,9 @@ defmodule PhoenixKit.Newsletters.Web.LayoutEditor do
   # tab "Edit <name>". A layout has no page of its own, so the name is not a
   # link. A save leaves the page, so the name cannot go stale here.
   defp assign_edit_titles(socket, layout) do
-    # The name the layouts list leads with (the display name in this
-    # locale), not the machine name.
-    shown = Layout.display_name(layout, socket.assigns[:current_locale])
-
-    name =
-      case shown && String.trim(shown) do
-        blank when blank in [nil, ""] -> gettext("Untitled")
-        _ -> shown
-      end
+    # The name the layouts list leads with (the display name in this locale, else
+    # the machine name, which is required), so never blank.
+    name = Layout.display_name(layout, socket.assigns[:current_locale])
 
     socket
     |> assign(:page_title, gettext("Edit %{name}", name: name))

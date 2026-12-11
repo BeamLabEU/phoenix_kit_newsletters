@@ -1,13 +1,11 @@
-<%!-- The edit page's header name (`page_heading`, `page_heading_path`) rides a
-     dynamic map: a core before those attributes does not declare them, and a
-     literal attribute would warn at compile time. Such a core ignores them. --%>
-<PhoenixKitWeb.Components.LayoutWrapper.app_layout
+<.edit_layout
   flash={@flash}
   socket={assigns[:socket]}
   phoenix_kit_current_scope={assigns[:phoenix_kit_current_scope]}
   current_locale={assigns[:current_locale]}
   page_title={@page_title}
-  {%{page_heading: assigns[:page_heading], page_heading_path: assigns[:page_heading_path]}}
+  page_heading={assigns[:page_heading]}
+  page_heading_path={assigns[:page_heading_path]}
   page_subtitle={@page_subtitle}
   page_section={@page_section}
   page_section_path={@page_section_path}
@@ -347,4 +345,4 @@
     phoenix_kit_current_user={@phoenix_kit_current_user}
   />
 </div>
-</PhoenixKitWeb.Components.LayoutWrapper.app_layout>
+</.edit_layout>

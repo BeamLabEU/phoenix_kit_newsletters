@@ -38,6 +38,7 @@ defmodule PhoenixKit.Newsletters.Web.BroadcastEditor do
   alias PhoenixKit.Utils.Date, as: DateUtils
   alias PhoenixKit.Utils.Format
   alias PhoenixKit.Utils.Routes
+  alias PhoenixKitWeb.Components.LayoutWrapper
   alias PhoenixKitWeb.Live.Components.MediaSelectorModal
 
   # Non-blocking warning threshold for the combined size of a broadcast's
@@ -48,6 +49,11 @@ defmodule PhoenixKit.Newsletters.Web.BroadcastEditor do
 
   # What the preflight depends on, and all it depends on.
   @source_fields [:source_type, :crm_list_uuid, :role_uuids]
+
+  # Core's layout as a plain call, for `page_heading`: a core before that attribute
+  # warns about it on `<LayoutWrapper.app_layout>`, and a `{...}` spread there turns
+  # change tracking off, sending the whole admin chrome again on every keystroke.
+  defp edit_layout(assigns), do: LayoutWrapper.app_layout(assigns)
 
   @impl true
   def mount(_params, _session, socket) do
