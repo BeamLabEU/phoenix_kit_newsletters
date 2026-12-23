@@ -59,9 +59,9 @@ defmodule PhoenixKitNewsletters.MixProject do
   defp deps do
     [
       # Core
-      # Floor 3.5.0 (the ecosystem-wide minimum), ceiling open through every
+      # Floor 3.13.0 (the ecosystem-wide minimum), ceiling open through every
       # core 3.x (see test/core_pin_conformance_test.exs).
-      {:phoenix_kit, ">= 3.5.0 and < 4.0.0"},
+      {:phoenix_kit, ">= 3.13.0 and < 4.0.0"},
       # `PhoenixKit.Templates.Substitution` is called directly (the one
       # substitution pass a broadcast gets), so it is declared rather than
       # reached through core.

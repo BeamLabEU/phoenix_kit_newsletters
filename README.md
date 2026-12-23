@@ -73,7 +73,7 @@ same way it drives core's own.
 | Dependency | Version |
 |---|---|
 | Elixir | `~> 1.18` |
-| PhoenixKit | `>= 3.5.0 and < 4.0.0` |
+| PhoenixKit | `>= 3.13.0 and < 4.0.0` |
 | Phoenix LiveView | `~> 1.1` |
 | Oban | `~> 2.20` |
 | MDEx | `~> 0.13` |
@@ -81,9 +81,9 @@ same way it drives core's own.
 ### Content-Security-Policy
 
 The pages work under a host policy that allows inline code by nonce only.
-This needs PhoenixKit 3.10.0 or later and its `csp_nonce_assign_key` setting
-(core's `guides/content-security-policy.md`); nothing is configured here. On
-an older core the pages render as before, without nonces.
+This needs the host's `csp_nonce_assign_key` setting (core's
+`guides/content-security-policy.md`); nothing is configured here. Without it
+the pages render as before, without nonces.
 
 The editors' e-mail previews are covered too: the `<style>` blocks of a
 previewed message get the page's nonce, in the preview only, never in mail
