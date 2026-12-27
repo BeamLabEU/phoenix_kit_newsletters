@@ -120,6 +120,21 @@ defmodule PhoenixKit.Newsletters.Web.LayoutEditorTest do
       refute socket.assigns[:page_heading]
     end
 
+    test "handle_params for :new resets titles an edit left behind" do
+      {:ok, layout} =
+        Layouts.create_layout(%{"name" => "monthly", "html_body" => %{"en" => "{{{content}}}"}})
+
+      edited = mounted(LayoutEditor, %{"id" => layout.uuid})
+      assert edited.assigns.page_heading == "monthly"
+
+      # Same process, now on the :new action (browser Back after a patch).
+      {:noreply, back} = LayoutEditor.handle_params(%{}, "/new", edited)
+
+      assert back.assigns.page_title == "New layout"
+      assert back.assigns.page_heading == nil
+      assert back.assigns.page_subtitle == nil
+    end
+
     test "editing keeps languages the site does not offer" do
       {:ok, layout} =
         Layouts.create_layout(%{

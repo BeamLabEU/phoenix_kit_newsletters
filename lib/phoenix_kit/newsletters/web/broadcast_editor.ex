@@ -139,7 +139,18 @@ defmodule PhoenixKit.Newsletters.Web.BroadcastEditor do
      |> assign(:crm_lists, crm_lists)
      |> assign(:templates, templates)
      |> assign(:available_roles, UserGroupSource.list_roles())
-     |> assign(:template_uuid, default_template_uuid || "")}
+     |> assign(:template_uuid, default_template_uuid || "")
+     |> assign_new_titles()}
+  end
+
+  # Back from an edit patch (browser Back after "Send now" patched /new to
+  # /edit): the edit titles must not leak onto the new page.
+  defp assign_new_titles(socket) do
+    socket
+    |> assign(:page_title, gettext("New broadcast"))
+    |> assign(:page_heading, nil)
+    |> assign(:page_heading_path, nil)
+    |> assign(:page_crumbs, [])
   end
 
   # The body comes from the form like every other field. The editor also reports

@@ -103,6 +103,9 @@ defmodule PhoenixKit.Newsletters.Web.LayoutEditor do
 
     {:noreply,
      socket
+     |> assign(:page_title, gettext("New layout"))
+     |> assign(:page_heading, nil)
+     |> assign(:page_subtitle, nil)
      |> assign_tabs(tabs, %{empty | "html_body" => %{key => starter_html()}})
      |> assign_preview()}
   end

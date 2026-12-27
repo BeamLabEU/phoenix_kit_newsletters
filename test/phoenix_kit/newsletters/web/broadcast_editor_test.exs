@@ -663,6 +663,22 @@ defmodule PhoenixKit.Newsletters.Web.BroadcastEditorTest do
       assert updated.assigns.page_heading == "Untitled"
     end
 
+    test "browser Back from the edit patch resets the new page's titles" do
+      broadcast = persisted()
+
+      # The state send_now/1 leaves behind: edit titles assigned, then
+      # push_patch from /new to /edit. Browser Back re-runs handle_params
+      # with no id, on the same process.
+      {:noreply, edited} = open_for_edit(broadcast.uuid)
+      new_socket = %{edited | assigns: %{edited.assigns | live_action: :new}}
+
+      assert {:noreply, back} = BroadcastEditor.handle_params(%{}, "/new", new_socket)
+      assert back.assigns.page_title == "New broadcast"
+      assert back.assigns.page_heading == nil
+      assert back.assigns.page_heading_path == nil
+      assert back.assigns.page_crumbs == []
+    end
+
     test "an id that is not a uuid is reported, not crashed on" do
       assert {:noreply, updated} = open_for_edit("garbage")
       assert updated.assigns.flash["error"] =~ "not found"

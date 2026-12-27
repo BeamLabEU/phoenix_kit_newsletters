@@ -27,6 +27,7 @@ msgid "Broadcasts"
 msgstr "Saadetised"
 
 #: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:61
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:150
 #: lib/phoenix_kit/newsletters/web/broadcasts.html.heex:30
 #: lib/phoenix_kit/newsletters/web/broadcasts.html.heex:72
 #, elixir-autogen
@@ -49,6 +50,7 @@ msgid "Address verification"
 msgstr "Aadresside kontroll"
 
 #: lib/phoenix_kit/newsletters/web/layout_editor.ex:46
+#: lib/phoenix_kit/newsletters/web/layout_editor.ex:106
 #: lib/phoenix_kit/newsletters/web/layouts_index.html.heex:45
 #, elixir-autogen
 msgid "New layout"
@@ -225,14 +227,14 @@ msgstr "Saadetud"
 ## --- Broadcast editor page ---
 #: lib/phoenix_kit/newsletters/web/broadcast_details.ex:350
 #: lib/phoenix_kit/newsletters/web/broadcast_details.ex:454
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:458
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:469
 #: lib/phoenix_kit/newsletters/web/send_error.ex:40
 #, elixir-autogen
 msgid "Broadcast not found"
 msgstr "Saadetist ei leitud"
 
 #: lib/phoenix_kit/newsletters/web/broadcast_details.ex:368
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:358
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:369
 #, elixir-autogen
 msgid "Broadcast is being sent"
 msgstr "Saadetist saadetakse"
@@ -252,17 +254,17 @@ msgstr "Ei saa saata: CRM-i loendi olek on %{status}, mitte aktiivne."
 msgid "Cannot send a broadcast with status %{status}."
 msgstr "Ei saa saata saadetist olekus %{status}."
 
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:309
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:320
 #, elixir-autogen
 msgid "Please select a schedule date and time"
 msgstr "Vali ajastamise kuupäev ja kellaaeg"
 
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:731
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:742
 #, elixir-autogen
 msgid "Broadcast saved as %{status}"
 msgstr "Saadetis salvestatud olekuga „%{status}\""
 
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:772
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:783
 #: lib/phoenix_kit/newsletters/web/send_error.ex:45
 #, elixir-autogen
 msgid "Validation failed: %{errors}"
@@ -402,7 +404,7 @@ msgstr "Loo esimene saadetis"
 msgid "View"
 msgstr "Vaata"
 
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:862
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:873
 #: lib/phoenix_kit/newsletters/web/verification.html.heex:69
 #, elixir-autogen, elixir-format
 msgid "%{name} (%{count} member)"
@@ -468,7 +470,7 @@ msgstr "Hetkel pole ühtegi tellitavat uudiskirja saadaval."
 msgid "Please log in to manage your email subscriptions"
 msgstr "Palun logi sisse, et hallata oma meilitellimusi"
 
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:318
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:329
 #, elixir-autogen, elixir-format
 msgid "Please select a valid schedule date and time"
 msgstr "Vali kehtiv ajastamise kuupäev ja kellaaeg"
@@ -483,7 +485,7 @@ msgstr "Telli uuesti"
 msgid "Send to"
 msgstr "Kellele"
 
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:909
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:920
 #, elixir-autogen, elixir-format
 msgid "Sends at %{local} (%{tz}) · %{utc} UTC"
 msgstr "Saadetakse %{local} (%{tz}) · %{utc} UTC"
@@ -586,7 +588,7 @@ msgstr "Allikas"
 msgid "Legacy list"
 msgstr "Vana loend"
 
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:853
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:864
 #, elixir-autogen, elixir-format
 msgid "%{name} (no longer selectable)"
 msgstr "%{name} (pole enam valitav)"
@@ -619,7 +621,7 @@ msgstr "Eemalda manus"
 msgid "missing file"
 msgstr "puuduv fail"
 
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:874
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:885
 #, elixir-autogen, elixir-format
 msgid "%{name} (archived)"
 msgstr "%{name} (arhiveeritud)"
@@ -735,7 +737,7 @@ msgstr "Kujundust ei leitud"
 msgid "Layout restored"
 msgstr "Kujundus taastatud"
 
-#: lib/phoenix_kit/newsletters/web/layout_editor.ex:166
+#: lib/phoenix_kit/newsletters/web/layout_editor.ex:169
 #, elixir-autogen, elixir-format
 msgid "Layout saved"
 msgstr "Kujundus salvestatud"
@@ -799,12 +801,12 @@ msgid "Restore"
 msgstr "Taasta"
 
 ## --- Broadcast details page ---
-#: lib/phoenix_kit/newsletters/web/layout_editor.ex:354
+#: lib/phoenix_kit/newsletters/web/layout_editor.ex:357
 #, elixir-autogen, elixir-format
 msgid "Sample broadcast"
 msgstr "Näidissaadetis"
 
-#: lib/phoenix_kit/newsletters/web/layout_editor.ex:326
+#: lib/phoenix_kit/newsletters/web/layout_editor.ex:329
 #, elixir-autogen, elixir-format
 msgid "Sample subject"
 msgstr "Näidisteema"
@@ -841,14 +843,14 @@ msgstr "HTML, milles sinu saadetised välja saadetakse"
 
 #: lib/phoenix_kit/newsletters/render.ex:252
 #: lib/phoenix_kit/newsletters/render.ex:258
-#: lib/phoenix_kit/newsletters/web/layout_editor.ex:356
+#: lib/phoenix_kit/newsletters/web/layout_editor.ex:359
 #, elixir-autogen, elixir-format
 msgid "This is where the broadcast's own text goes."
 msgstr "Siia tuleb saadetise enda tekst."
 
 #: lib/phoenix_kit/newsletters/render.ex:254
 #: lib/phoenix_kit/newsletters/render.ex:403
-#: lib/phoenix_kit/newsletters/web/layout_editor.ex:393
+#: lib/phoenix_kit/newsletters/web/layout_editor.ex:396
 #: lib/phoenix_kit/newsletters/web/unsubscribe_html/role_optout_unsubscribe.html.heex:33
 #, elixir-autogen, elixir-format
 msgid "Unsubscribe"
@@ -1247,13 +1249,13 @@ msgstr "Sul pole õigust selle saadetise saajaid vaadata"
 
 #: lib/phoenix_kit/newsletters/web/broadcast_details.ex:302
 #: lib/phoenix_kit/newsletters/web/broadcast_details.ex:316
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:481
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:492
 #, elixir-autogen, elixir-format
 msgid "You don't have permission to send broadcasts"
 msgstr "Sul pole õigust saadetisi saata"
 
 #: lib/phoenix_kit/newsletters/web/broadcast_details.ex:320
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:493
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:504
 #, elixir-autogen, elixir-format
 msgid "You don't have permission to use CRM lists"
 msgstr "Sul pole õigust CRM-i loendeid kasutada"
@@ -1341,7 +1343,7 @@ msgstr "Oled nüüd nendest uudiskirjadest loobunud."
 msgid "A broadcast with status %{status} cannot be cancelled."
 msgstr "Saadetist olekuga %{status} ei saa tühistada."
 
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:452
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:463
 #, elixir-autogen, elixir-format
 msgid "Only a draft can be edited"
 msgstr "Muuta saab ainult mustandit"
@@ -1461,7 +1463,7 @@ msgstr "Sõnum"
 msgid "Nobody in this audience can receive it right now, so nothing was sent."
 msgstr "Selles sihtrühmas ei saa praegu keegi seda vastu võtta, seega ei saadetud midagi."
 
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:329
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:340
 #, elixir-autogen, elixir-format
 msgid "Please choose a time in the future"
 msgstr "Palun vali tulevane aeg"
@@ -1551,13 +1553,13 @@ msgid_plural "%{count} users: %{sendable} sendable, %{no_email} no email, %{unco
 msgstr[0] "%{count} kasutaja: %{sendable} saadetavat, %{no_email} e-postita, %{unconfirmed} kinnitamata, %{unsendable} tellimusest loobunud"
 msgstr[1] "%{count} kasutajat: %{sendable} saadetavat, %{no_email} e-postita, %{unconfirmed} kinnitamata, %{unsendable} tellimusest loobunud"
 
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:286
-#: lib/phoenix_kit/newsletters/web/layout_editor.ex:119
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:297
+#: lib/phoenix_kit/newsletters/web/layout_editor.ex:122
 #, elixir-autogen, elixir-format
 msgid "Edit %{name}"
 msgstr "Muuda %{name}"
 
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:283
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:294
 #, elixir-autogen, elixir-format
 msgid "Untitled"
 msgstr "Pealkirjata"

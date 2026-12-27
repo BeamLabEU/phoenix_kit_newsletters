@@ -27,6 +27,7 @@ msgid "Broadcasts"
 msgstr ""
 
 #: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:61
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:150
 #: lib/phoenix_kit/newsletters/web/broadcasts.html.heex:30
 #: lib/phoenix_kit/newsletters/web/broadcasts.html.heex:72
 #, elixir-autogen
@@ -49,6 +50,7 @@ msgid "Address verification"
 msgstr ""
 
 #: lib/phoenix_kit/newsletters/web/layout_editor.ex:46
+#: lib/phoenix_kit/newsletters/web/layout_editor.ex:106
 #: lib/phoenix_kit/newsletters/web/layouts_index.html.heex:45
 #, elixir-autogen
 msgid "New layout"
@@ -225,14 +227,14 @@ msgstr ""
 ## --- Broadcast editor page ---
 #: lib/phoenix_kit/newsletters/web/broadcast_details.ex:350
 #: lib/phoenix_kit/newsletters/web/broadcast_details.ex:454
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:458
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:469
 #: lib/phoenix_kit/newsletters/web/send_error.ex:40
 #, elixir-autogen
 msgid "Broadcast not found"
 msgstr ""
 
 #: lib/phoenix_kit/newsletters/web/broadcast_details.ex:368
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:358
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:369
 #, elixir-autogen
 msgid "Broadcast is being sent"
 msgstr ""
@@ -252,17 +254,17 @@ msgstr ""
 msgid "Cannot send a broadcast with status %{status}."
 msgstr ""
 
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:309
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:320
 #, elixir-autogen
 msgid "Please select a schedule date and time"
 msgstr ""
 
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:731
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:742
 #, elixir-autogen
 msgid "Broadcast saved as %{status}"
 msgstr ""
 
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:772
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:783
 #: lib/phoenix_kit/newsletters/web/send_error.ex:45
 #, elixir-autogen
 msgid "Validation failed: %{errors}"
@@ -402,7 +404,7 @@ msgstr ""
 msgid "View"
 msgstr ""
 
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:862
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:873
 #: lib/phoenix_kit/newsletters/web/verification.html.heex:69
 #, elixir-autogen, elixir-format
 msgid "%{name} (%{count} member)"
@@ -468,7 +470,7 @@ msgstr ""
 msgid "Please log in to manage your email subscriptions"
 msgstr ""
 
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:318
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:329
 #, elixir-autogen, elixir-format
 msgid "Please select a valid schedule date and time"
 msgstr ""
@@ -483,7 +485,7 @@ msgstr ""
 msgid "Send to"
 msgstr ""
 
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:909
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:920
 #, elixir-autogen, elixir-format
 msgid "Sends at %{local} (%{tz}) · %{utc} UTC"
 msgstr ""
@@ -586,7 +588,7 @@ msgstr ""
 msgid "Legacy list"
 msgstr ""
 
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:853
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:864
 #, elixir-autogen, elixir-format
 msgid "%{name} (no longer selectable)"
 msgstr ""
@@ -619,7 +621,7 @@ msgstr ""
 msgid "missing file"
 msgstr ""
 
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:874
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:885
 #, elixir-autogen, elixir-format
 msgid "%{name} (archived)"
 msgstr ""
@@ -734,7 +736,7 @@ msgstr ""
 msgid "Layout restored"
 msgstr ""
 
-#: lib/phoenix_kit/newsletters/web/layout_editor.ex:166
+#: lib/phoenix_kit/newsletters/web/layout_editor.ex:169
 #, elixir-autogen, elixir-format
 msgid "Layout saved"
 msgstr ""
@@ -796,12 +798,12 @@ msgstr ""
 msgid "Restore"
 msgstr ""
 
-#: lib/phoenix_kit/newsletters/web/layout_editor.ex:354
+#: lib/phoenix_kit/newsletters/web/layout_editor.ex:357
 #, elixir-autogen, elixir-format
 msgid "Sample broadcast"
 msgstr ""
 
-#: lib/phoenix_kit/newsletters/web/layout_editor.ex:326
+#: lib/phoenix_kit/newsletters/web/layout_editor.ex:329
 #, elixir-autogen, elixir-format
 msgid "Sample subject"
 msgstr ""
@@ -838,14 +840,14 @@ msgstr ""
 
 #: lib/phoenix_kit/newsletters/render.ex:252
 #: lib/phoenix_kit/newsletters/render.ex:258
-#: lib/phoenix_kit/newsletters/web/layout_editor.ex:356
+#: lib/phoenix_kit/newsletters/web/layout_editor.ex:359
 #, elixir-autogen, elixir-format
 msgid "This is where the broadcast's own text goes."
 msgstr ""
 
 #: lib/phoenix_kit/newsletters/render.ex:254
 #: lib/phoenix_kit/newsletters/render.ex:403
-#: lib/phoenix_kit/newsletters/web/layout_editor.ex:393
+#: lib/phoenix_kit/newsletters/web/layout_editor.ex:396
 #: lib/phoenix_kit/newsletters/web/unsubscribe_html/role_optout_unsubscribe.html.heex:33
 #, elixir-autogen, elixir-format
 msgid "Unsubscribe"
@@ -1244,13 +1246,13 @@ msgstr ""
 
 #: lib/phoenix_kit/newsletters/web/broadcast_details.ex:302
 #: lib/phoenix_kit/newsletters/web/broadcast_details.ex:316
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:481
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:492
 #, elixir-autogen, elixir-format
 msgid "You don't have permission to send broadcasts"
 msgstr ""
 
 #: lib/phoenix_kit/newsletters/web/broadcast_details.ex:320
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:493
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:504
 #, elixir-autogen, elixir-format
 msgid "You don't have permission to use CRM lists"
 msgstr ""
@@ -1338,7 +1340,7 @@ msgstr ""
 msgid "A broadcast with status %{status} cannot be cancelled."
 msgstr ""
 
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:452
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:463
 #, elixir-autogen, elixir-format
 msgid "Only a draft can be edited"
 msgstr ""
@@ -1458,7 +1460,7 @@ msgstr ""
 msgid "Nobody in this audience can receive it right now, so nothing was sent."
 msgstr ""
 
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:329
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:340
 #, elixir-autogen, elixir-format
 msgid "Please choose a time in the future"
 msgstr ""
@@ -1548,13 +1550,13 @@ msgid_plural "%{count} users: %{sendable} sendable, %{no_email} no email, %{unco
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:286
-#: lib/phoenix_kit/newsletters/web/layout_editor.ex:119
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:297
+#: lib/phoenix_kit/newsletters/web/layout_editor.ex:122
 #, elixir-autogen, elixir-format
 msgid "Edit %{name}"
 msgstr ""
 
-#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:283
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:294
 #, elixir-autogen, elixir-format
 msgid "Untitled"
 msgstr ""
