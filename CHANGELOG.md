@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.12.0 - 2026-12-27
+
+No migration of its own. Requires PhoenixKit core 3.14.0 or later (`>= 3.14.0 and < 4.0.0`); hosts on an older core stay on 0.11. Core 3.14 has migrations and upgrade notes: read its changelog and run `mix phoenix_kit.update` before the new code serves traffic.
+
+### Changed
+
+- **The broadcast and layout edit pages are named by what they edit.** The header shows the broadcast's subject, linked to its details page, or the layout's name; the browser tab reads "Edit <name>". Both were just "Edit".
+- The core floor is 3.14.0, the ecosystem-wide minimum; compatibility code for older cores is gone.
+
+### Fixed
+
+- **A send whose outcome is unknown was retried, so one person could get the same email up to three times.** When the mail server took the message and then stopped answering, core cannot tell whether it went out. Such a delivery now ends as failed with a text that says so. It is not retried, not counted as a bounce, and left out of "Resend failed", because a second copy cannot be taken back.
+- **A crash before the mail reached the provider would have counted as a bounce** under core 3.14, which reports it as an error instead of raising. It is retried, and if it never succeeds the delivery fails without touching the bounce count and can be resent.
+- **On a host with Swoosh's API client switched off, every email through an API provider was tried three times and counted as a bounce.** It now fails at once, uncounted, and can be resent once the configuration is fixed.
+- **Large messages could lose their styles in the editors' previews under a nonce Content-Security-Policy**, as did a `<style>` with a nonce of its own. The preview now uses core's own reading of the markup.
+
 ## 0.11.0 - 2026-11-29
 
 No migration. Nothing changes for a host without a nonce Content-Security-Policy.
