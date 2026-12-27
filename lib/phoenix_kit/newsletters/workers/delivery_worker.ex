@@ -372,6 +372,10 @@ defmodule PhoenixKit.Newsletters.Workers.DeliveryWorker do
   def permanent_failure?({:smtp_endpoint_refused, _}), do: true
   # The row went away under the job, which is what deleting a user does.
   def permanent_failure?(:delivery_not_found), do: true
+  # Not a refusal: core handed the mail over and lost the answer (its SMTP
+  # deadline expired, or the adapter raised mid-send), so the provider may have
+  # it. A retry risks a second copy, and it is no bounce either.
+  def permanent_failure?({:delivery_exception, _}), do: true
   def permanent_failure?(_), do: false
 
   @doc false
@@ -400,12 +404,23 @@ defmodule PhoenixKit.Newsletters.Workers.DeliveryWorker do
         # goes through update_delivery_result/5 (not a bare status write)
         # so the broadcast-finalize check runs: a broadcast whose very
         # last delivery lands here must still be able to flip to "sent".
-        update_delivery_result(delivery, status, %{error: masked(reason)}, broadcast_uuid, nil)
+        update_delivery_result(
+          delivery,
+          status,
+          %{error: error_text(reason)},
+          broadcast_uuid,
+          nil
+        )
 
       _ ->
         :ok
     end
   end
+
+  # The fixed text keeps a send that may have gone out away from a resend
+  # (`Delivery.resendable_query/1`).
+  defp error_text({:delivery_exception, _}), do: Delivery.unknown_outcome_error()
+  defp error_text(reason), do: masked(reason)
 
   defp get_delivery(uuid) do
     case repo().get(Delivery, uuid) do
