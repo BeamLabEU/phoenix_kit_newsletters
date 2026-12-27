@@ -2,13 +2,13 @@
 
 ## 0.12.0 - 2026-12-27
 
-No migration of its own. Requires PhoenixKit core 3.14.0 or later (`>= 3.14.0 and < 4.0.0`); hosts on an older core stay on 0.11. Core 3.14 has migrations and upgrade notes: read its changelog and run `mix phoenix_kit.update` before the new code serves traffic.
+No migration of its own. Requires PhoenixKit core 3.14.1 or later (`>= 3.14.1 and < 4.0.0`); hosts on an older core stay on 0.11. Core 3.14 has migrations and upgrade notes: read its changelog and run `mix phoenix_kit.update` before the new code serves traffic.
 
 ### Changed
 
 - **The broadcast and layout edit pages are named by what they edit.** The header shows the broadcast's subject, linked to its details page, or the layout's name; the browser tab reads "Edit <name>". Both were just "Edit".
 - **`mix phoenix_kit.integrations.rotate_key` no longer warns about this module.** Newsletters stores no encrypted columns of its own, and now declares that through core 3.14's `encrypted_columns/0`, so key rotation runs without pausing for confirmation on its account.
-- The core floor is 3.14.0, the ecosystem-wide minimum; compatibility code for older cores is gone.
+- The core floor is 3.14.1, the ecosystem-wide minimum (`mix deps.get` fails on 3.14.0 in a host that has `credo` as a dev/test dependency); compatibility code for older cores is gone.
 
 ### Fixed
 
