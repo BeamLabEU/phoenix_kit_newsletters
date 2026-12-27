@@ -18,6 +18,7 @@ defmodule PhoenixKit.Newsletters.Workers.DeliveryWorkerTest do
 
   use PhoenixKitNewsletters.DataCase, async: false
 
+  import ExUnit.CaptureLog
   import Swoosh.TestAssertions
 
   alias PhoenixKit.Email.Branding
@@ -829,6 +830,43 @@ defmodule PhoenixKit.Newsletters.Workers.DeliveryWorkerTest do
     end
   end
 
+  describe "perform/1 — a send whose outcome is unknown" do
+    @describetag :requires_v158
+
+    defmodule StalledRelay do
+      @moduledoc false
+      # Answers the way core's mailer does when its send deadline expires.
+      use Swoosh.Adapter
+
+      @impl true
+      def deliver(_email, _config), do: {:error, {:delivery_exception, :timeout}}
+    end
+
+    setup do
+      previous = Application.get_env(:phoenix_kit, PhoenixKit.Mailer)
+      Application.put_env(:phoenix_kit, PhoenixKit.Mailer, adapter: StalledRelay)
+      on_exit(fn -> Application.put_env(:phoenix_kit, PhoenixKit.Mailer, previous) end)
+    end
+
+    test "ends the job, closes the row once, and counts no bounce" do
+      user = create_user()
+      broadcast = create_broadcast(%{subject: "Hi", html_body: "<p>Hi</p>"})
+      delivery = create_delivery(broadcast, user)
+
+      capture_log(fn ->
+        assert {:cancel, _reason} = DeliveryWorker.perform(job_for(delivery))
+      end)
+
+      assert %Delivery{status: "failed", error: error, sent_at: nil} =
+               Repo.get(Delivery, delivery.uuid)
+
+      assert error == Delivery.unknown_outcome_error()
+
+      assert %Broadcast{status: "sent", sent_count: 0, bounced_count: 0} =
+               Repo.get(Broadcast, broadcast.uuid)
+    end
+  end
+
   describe "perform/1 — a recipient who stopped being sendable after enqueue" do
     @describetag :requires_v158
     setup :set_swoosh_global
@@ -1403,6 +1441,13 @@ defmodule PhoenixKit.Newsletters.Workers.DeliveryWorkerTest do
       assert DeliveryWorker.permanent_failure?(:unsupported_provider)
       assert DeliveryWorker.permanent_failure?({:unsupported_provider, "nope"})
       assert DeliveryWorker.permanent_failure?({:invalid_smtp_port, "abc"})
+    end
+
+    test "a send core handed over and lost the answer to is not retried" do
+      # Core's SMTP deadline expired, or the adapter raised mid-send: the
+      # provider may have the mail, so a retry risks a second copy.
+      assert DeliveryWorker.permanent_failure?({:delivery_exception, :timeout})
+      assert DeliveryWorker.permanent_failure?({:delivery_exception, RuntimeError})
     end
 
     test "ordinary delivery failures stay transient (still retried and counted)" do

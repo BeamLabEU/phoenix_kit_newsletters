@@ -204,6 +204,18 @@ defmodule PhoenixKit.Newsletters.BroadcastResendTest do
       assert error == Delivery.no_result_error()
     end
 
+    test "a send that may have gone out is left out" do
+      start_oban()
+      broadcast = sent_broadcast()
+      unknown = failed(broadcast, %{error: Delivery.unknown_outcome_error()})
+      known = failed(broadcast)
+
+      assert {:ok, _sending, 1} = Broadcaster.resend_failed(broadcast)
+
+      assert reload(known).status == "pending"
+      assert reload(unknown).status == "failed"
+    end
+
     test "a delivery a provider accepted stays failed, whatever was written to it later" do
       start_oban()
       broadcast = sent_broadcast()
