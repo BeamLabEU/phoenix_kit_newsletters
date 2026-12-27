@@ -312,7 +312,8 @@ footer), with Branding logo/accent. Never rebuild core chrome here or read/write
   `deliver_via_integration/3` documents for an unusable connection) cancel jobs
   without counter bumps; `{:delivery_exception, _}` (the mail may have gone
   out) too, with `Delivery.unknown_outcome_error/0`, which a resend skips.
-  Exhausted transient failures count as bounces. A raise on the last attempt records `failed` with no counter, then re-raises.
+  Exhausted transient failures count as bounces. A raise on the last attempt
+  records `failed` with no counter, then re-raises.
 - `process_scheduled_broadcasts/0` first repairs stuck `sending` broadcasts
   with one batch UPDATE, then sends due `scheduled` broadcasts. Inactive CRM
   lists mark the broadcast `failed` (retryable), avoiding failure every tick.
