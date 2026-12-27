@@ -29,10 +29,9 @@ defmodule PhoenixKit.Newsletters.UserGroupSource do
   opted out. Reachable means `delivery_address/1` finds an address: a managed
   organization's mail goes to its `contact_email`, and an account's
   reserved `.invalid` login address never receives any. Confirmed is core's rule
-  for mail nobody asked for (`Auth.unsolicited_mail_allowed?/1`, core 3.6),
-  repeated in `confirmed?/2`: an address nobody proved
-  may be a typo or made up, and every newsletter to it is a bounce or a
-  complaint against the sender.
+  for mail nobody asked for (`Auth.unsolicited_mail_allowed?/1`), repeated in
+  `confirmed?/2`: an address nobody proved may be a typo or made up, and every
+  newsletter to it is a bounce or a complaint against the sender.
   Opt-out is checked two ways, since a role-sourced recipient may have
   no CRM contact at all: the user's own
   `custom_fields["newsletters_opted_out_at"]` (always checked — this is
@@ -420,8 +419,9 @@ defmodule PhoenixKit.Newsletters.UserGroupSource do
       not batch_contact_opted_out?(user, context.contacts_by_user_uuid)
   end
 
-  # Core's `Auth.unsolicited_mail_allowed?/1` (3.6), copied when the floor was
-  # 3.5. Keep these clauses in step with that function: a managed
+  # Core's `Auth.unsolicited_mail_allowed?/1` with the setting as an argument, so
+  # a batch reads it once and `preflight/1` can count who it leaves out. Keep
+  # these clauses in step with that function: a managed
   # organization's address is set by its managers, and a site that does not ask
   # for confirmation has no confirmed accounts to tell apart. `confirmed_at`
   # matches any datetime struct, as core does, not only `DateTime`.

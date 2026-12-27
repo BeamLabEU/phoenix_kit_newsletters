@@ -30,7 +30,7 @@ defmodule PhoenixKit.Newsletters.CSPInlineTagsTest do
           do: "#{path}:#{number}"
 
     assert offenders == [],
-           "inline tags without a nonce (feature-detect `PhoenixKitWeb.CSP.nonce/1`, " <>
+           "inline tags without a nonce (use `PhoenixKit.Newsletters.Web.CSP.nonce/1`, " <>
              "see AGENTS.md, \"Content-Security-Policy\"):\n" <> Enum.join(offenders, "\n")
   end
 
@@ -69,9 +69,8 @@ defmodule PhoenixKit.Newsletters.CSPInlineTagsTest do
     | \b(?:safe_)?concat\(\s*\[?\s*:?"?(?:Elixir\.)?PhoenixKitWeb"?\s*,\s*:?"?CSP\b
   /x
 
-  # Only the helper names core's module: it is newer than the core floor, and a direct use
-  # anywhere else would not compile or run against the floor.
-  test "PhoenixKitWeb.CSP is used through the feature-detecting helper only" do
+  # Only the helper names core's module, so the scans here have one name to look for.
+  test "PhoenixKitWeb.CSP is used through the helper only" do
     offenders =
       for path <- Path.wildcard("lib/**/*.{ex,heex}"),
           path != "lib/phoenix_kit/newsletters/web/csp.ex",
@@ -184,9 +183,7 @@ defmodule PhoenixKit.Newsletters.CSPInlineTagsTest do
   describe "PhoenixKit.Newsletters.Web.CSP" do
     alias PhoenixKit.Newsletters.Web.CSP
 
-    # The core floor has no `PhoenixKitWeb.CSP`: no nonce, no attribute, no crash. A core
-    # that has it answers the nonce of the current page, and none outside one.
-    test "nonce/1 answers nil when no page nonce is set, on either core" do
+    test "nonce/1 answers nil when no page nonce is set" do
       assert CSP.nonce(:style) == nil
       assert CSP.nonce(:script) == nil
     end
@@ -197,18 +194,14 @@ defmodule PhoenixKit.Newsletters.CSPInlineTagsTest do
       assert CSP.nonce(:style) == nil
     end
 
-    test "on_mount/4 restores the session's nonces when core has nonce support" do
+    test "on_mount/4 restores the session's nonces" do
       socket = %Phoenix.LiveView.Socket{}
       session = %{"phoenix_kit_csp_nonces" => %{"script" => "s-nonce", "style" => "t-nonce"}}
 
       assert CSP.on_mount(:default, %{}, session, socket) == {:cont, socket}
 
-      if Code.ensure_loaded?(PhoenixKitWeb.CSP) do
-        assert CSP.nonce(:style) == "t-nonce"
-        assert CSP.nonce(:script) == "s-nonce"
-      else
-        assert CSP.nonce(:style) == nil
-      end
+      assert CSP.nonce(:style) == "t-nonce"
+      assert CSP.nonce(:script) == "s-nonce"
     end
   end
 

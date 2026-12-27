@@ -8,10 +8,6 @@ defmodule PhoenixKit.Newsletters.Web.CSPTest do
 
   alias PhoenixKit.Newsletters.Web.CSP
 
-  # Core before 3.11 has no stamp: a preview is then left as it is.
-  @stamps? Code.ensure_loaded?(PhoenixKitWeb.CSP) and
-             function_exported?(PhoenixKitWeb.CSP, :stamp_styles, 1)
-
   # Sets the page's nonce the way core's `on_mount` does, in this test's process.
   defp put_nonce(_context) do
     session = %{"phoenix_kit_csp_nonces" => %{"style" => "n0nce", "script" => "s-nonce"}}
@@ -20,8 +16,7 @@ defmodule PhoenixKit.Newsletters.Web.CSPTest do
   end
 
   # `html` as its preview carries it.
-  defp stamped(html),
-    do: if(@stamps?, do: String.replace(html, "<style", ~s(<style nonce="n0nce")), else: html)
+  defp stamped(html), do: String.replace(html, "<style", ~s(<style nonce="n0nce"))
 
   describe "stamp_styles/1 without a page nonce" do
     test "leaves the HTML as it is" do

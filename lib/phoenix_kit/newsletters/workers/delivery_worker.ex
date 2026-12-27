@@ -353,9 +353,10 @@ defmodule PhoenixKit.Newsletters.Workers.DeliveryWorker do
   defp recipient_sendable?(_delivery, _broadcast), do: false
 
   @doc false
-  # Blocklisted recipient, or a send profile whose integration is deleted or
+  # Blocklisted recipient, a send profile whose integration is deleted or
   # misconfigured (the reasons `PhoenixKit.Mailer.deliver_via_integration/3`
-  # documents). None improves on retry, and none is a bounce.
+  # documents), or a host with Swoosh's API client switched off. None improves on
+  # retry, and none is a bounce.
   def permanent_failure?({:blocked, _reason}), do: true
   def permanent_failure?(:deleted), do: true
   def permanent_failure?(:not_configured), do: true
@@ -370,6 +371,7 @@ defmodule PhoenixKit.Newsletters.Workers.DeliveryWorker do
   def permanent_failure?(:invalid_ca_cert), do: true
   def permanent_failure?(:no_ca_store), do: true
   def permanent_failure?({:smtp_endpoint_refused, _}), do: true
+  def permanent_failure?(:swoosh_api_client_disabled), do: true
   # The row went away under the job, which is what deleting a user does.
   def permanent_failure?(:delivery_not_found), do: true
   # Not a refusal: core handed the mail over and lost the answer (its SMTP
@@ -929,7 +931,13 @@ defmodule PhoenixKit.Newsletters.Workers.DeliveryWorker do
   # retry only ever increments sent_count, never touches bounced_count).
   # Not `defp` so it can be unit-tested directly — same rationale as
   # `resolve_send_profile/1` above.
+  #
+  # `{:not_sent, _}` is no bounce even then: something crashed around the send
+  # before any provider saw the mail (core used to let that raise, which
+  # `record_crash/2` records without a counter too).
   def handle_failure(delivery_uuid, broadcast_uuid, reason, true) do
+    counter = if match?({:not_sent, _}, reason), do: nil, else: :bounced_count
+
     case get_delivery(delivery_uuid) do
       {:ok, delivery} ->
         update_delivery_result(
@@ -937,7 +945,7 @@ defmodule PhoenixKit.Newsletters.Workers.DeliveryWorker do
           "failed",
           %{error: masked(reason)},
           broadcast_uuid,
-          :bounced_count
+          counter
         )
 
       _ ->

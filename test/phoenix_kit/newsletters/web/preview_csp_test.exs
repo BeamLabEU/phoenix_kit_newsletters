@@ -26,9 +26,7 @@ defmodule PhoenixKit.Newsletters.Web.PreviewCSPTest do
   @moduledoc """
   The editors' previews, through a real request, under a page nonce.
 
-  The nonce is set the way core's `on_mount` sets it in a LiveView process. A
-  core without `PhoenixKitWeb.CSP.stamp_styles/1` (before 3.11) cannot stamp it,
-  and the preview is then the markup as it was.
+  The nonce is set the way core's `on_mount` sets it in a LiveView process.
   """
 
   use PhoenixKitNewsletters.DataCase, async: false
@@ -63,12 +61,7 @@ defmodule PhoenixKit.Newsletters.Web.PreviewCSPTest do
   end
 
   # The `<style>` opening tag as the preview's `srcdoc` attribute carries it.
-  defp expected_style_tag do
-    if Code.ensure_loaded?(PhoenixKitWeb.CSP) and
-         function_exported?(PhoenixKitWeb.CSP, :stamp_styles, 1),
-       do: "&lt;style nonce=&quot;n0nce&quot;&gt;",
-       else: "&lt;style&gt;"
-  end
+  @stamped_style_tag "&lt;style nonce=&quot;n0nce&quot;&gt;"
 
   defp srcdoc(html) do
     assert [_, srcdoc] = Regex.run(~r/<iframe[^>]*?\ssrcdoc="([^"]*)"/s, html)
@@ -78,7 +71,7 @@ defmodule PhoenixKit.Newsletters.Web.PreviewCSPTest do
   test "the layout editor's preview", %{conn: conn, layout: layout} do
     html = html_response(get(conn, "/layouts/#{layout.uuid}/edit"), 200)
 
-    assert srcdoc(html) =~ expected_style_tag()
+    assert srcdoc(html) =~ @stamped_style_tag
   end
 
   @tag :requires_v158
@@ -94,7 +87,7 @@ defmodule PhoenixKit.Newsletters.Web.PreviewCSPTest do
 
     html = html_response(get(conn, "/broadcasts/#{broadcast.uuid}/edit"), 200)
 
-    assert srcdoc(html) =~ expected_style_tag()
+    assert srcdoc(html) =~ @stamped_style_tag
   end
 
   # What a live_session of this package does between the two renders: the request's
@@ -120,7 +113,7 @@ defmodule PhoenixKit.Newsletters.Web.PreviewCSPTest do
       end)
       |> Task.await()
 
-    assert restored == if(Code.ensure_loaded?(PhoenixKitWeb.CSP), do: "fr0m-conn")
+    assert restored == "fr0m-conn"
   end
 
   # The preference center has a live_session of its own and renders core's auth

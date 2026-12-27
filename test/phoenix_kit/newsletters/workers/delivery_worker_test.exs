@@ -1054,9 +1054,17 @@ defmodule PhoenixKit.Newsletters.Workers.DeliveryWorkerTest do
     defmodule CrashingProvider do
       @moduledoc false
 
-      def intercept_before_send(email, _opts) do
-        :erlang.raise(:error, RuntimeError.exception("Provider crashed"), [
-          {__MODULE__, :deliver, [email], []}
+      def intercept_before_send(email, _opts), do: raise("crashed on #{inspect(email.to)}")
+    end
+
+    # Core turns a crash inside its mailer into an answer, so this one crashes in
+    # the worker's own steps, where the unsubscribe token is signed.
+    defmodule CrashingEndpoint do
+      @moduledoc false
+
+      def config(_key) do
+        :erlang.raise(:error, RuntimeError.exception("Endpoint crashed"), [
+          {__MODULE__, :config, ["reader@example.com", "/unsubscribe?token=secret"], []}
         ])
       end
     end
@@ -1124,6 +1132,30 @@ defmodule PhoenixKit.Newsletters.Workers.DeliveryWorkerTest do
     end
 
     test "a crash also hides recipient addresses in stacktrace arguments" do
+      previous = Application.get_env(:phoenix_kit, :endpoint)
+      Application.put_env(:phoenix_kit, :endpoint, CrashingEndpoint)
+      on_exit(fn -> Application.put_env(:phoenix_kit, :endpoint, previous) end)
+
+      delivery = create_delivery(create_broadcast(%{}), create_user())
+
+      formatted =
+        try do
+          DeliveryWorker.perform(job_for(delivery))
+          flunk("expected the endpoint to raise")
+        rescue
+          error in RuntimeError -> Exception.format(:error, error, __STACKTRACE__)
+        end
+
+      assert formatted =~ "Endpoint crashed"
+      assert formatted =~ "CrashingEndpoint.config/2"
+      refute formatted =~ "reader@example.com"
+      refute formatted =~ "token="
+      assert Repo.get!(Delivery, delivery.uuid).status == "pending"
+    end
+
+    # Core answers `{:not_sent, _}`: no provider saw the mail, so it may go again,
+    # and it is not a bounce however often it happens.
+    test "a crash in core's mailer is retried, then fails without counting a bounce" do
       previous = Application.get_env(:phoenix_kit, :email_provider)
       Application.put_env(:phoenix_kit, :email_provider, CrashingProvider)
 
@@ -1137,19 +1169,24 @@ defmodule PhoenixKit.Newsletters.Workers.DeliveryWorkerTest do
       broadcast = create_broadcast(%{})
       delivery = create_delivery(broadcast, user)
 
-      formatted =
-        try do
-          DeliveryWorker.perform(job_for(delivery))
-          flunk("expected the provider to raise")
-        rescue
-          error in RuntimeError -> Exception.format(:error, error, __STACKTRACE__)
-        end
+      log =
+        capture_log(fn ->
+          assert {:error, reason} = DeliveryWorker.perform(job_for(delivery, attempt: 1))
+          assert reason =~ "not_sent"
+          assert Repo.get!(Delivery, delivery.uuid).status == "pending"
 
-      assert formatted =~ "Provider crashed"
-      assert formatted =~ "CrashingProvider.deliver/1"
-      refute formatted =~ user.email
-      refute formatted =~ "token="
-      assert Repo.get!(Delivery, delivery.uuid).status == "pending"
+          assert {:error, _} =
+                   DeliveryWorker.perform(job_for(delivery, attempt: 3, max_attempts: 3))
+        end)
+
+      refute log =~ user.email
+
+      assert %Delivery{status: "failed", sent_at: nil} = Repo.get!(Delivery, delivery.uuid)
+
+      assert %Broadcast{status: "sent", sent_count: 0, bounced_count: 0} =
+               Repo.get!(Broadcast, broadcast.uuid)
+
+      assert Repo.exists?(Delivery.resendable_query(broadcast.uuid))
     end
   end
 
@@ -1448,6 +1485,14 @@ defmodule PhoenixKit.Newsletters.Workers.DeliveryWorkerTest do
       # provider may have the mail, so a retry risks a second copy.
       assert DeliveryWorker.permanent_failure?({:delivery_exception, :timeout})
       assert DeliveryWorker.permanent_failure?({:delivery_exception, RuntimeError})
+    end
+
+    test "a host without Swoosh's API client is not retried" do
+      assert DeliveryWorker.permanent_failure?(:swoosh_api_client_disabled)
+    end
+
+    test "a crash before the hand-over stays transient" do
+      refute DeliveryWorker.permanent_failure?({:not_sent, DBConnection.ConnectionError})
     end
 
     test "ordinary delivery failures stay transient (still retried and counted)" do

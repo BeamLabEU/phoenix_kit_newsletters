@@ -27,7 +27,9 @@ defmodule PhoenixKitNewsletters.CorePinConformanceTest do
     "3.4.9",
     "3.5.0",
     "3.12.9",
-    "3.13.0", "3.13.9", "4.0.0"
+    "3.13.0",
+    "3.13.9",
+    "4.0.0"
   ]
 
   test "the :phoenix_kit requirement admits every core >= 3.14.0 minor and nothing else" do

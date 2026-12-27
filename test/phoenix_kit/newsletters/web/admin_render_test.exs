@@ -63,7 +63,7 @@ defmodule PhoenixKit.Newsletters.Web.AdminRenderTest do
       for path <- Path.wildcard("lib/**/*.heex"),
           [tag] <-
             Regex.scan(
-              ~r/^<(?:PhoenixKitWeb\.[\w.]+\.app_layout|\.edit_layout)\b.*?^>/ms,
+              ~r/^<PhoenixKitWeb\.[\w.]+\.app_layout\b.*?^>/ms,
               File.read!(path)
             ),
           do: {path, tag}

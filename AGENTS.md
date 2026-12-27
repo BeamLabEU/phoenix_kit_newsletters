@@ -1,8 +1,7 @@
 # AGENTS.md
 
 Guidance for AI agents working on `phoenix_kit_newsletters`. Keep this file
-below 32 KiB, to working rules and invariants; module docs hold history and
-API detail. Avoid repeating rules.
+below 32 KiB: working rules and invariants, no history or API detail.
 
 ## Project & navigation
 
@@ -59,8 +58,6 @@ mix test
 mix format && mix precommit  # before every commit
 ```
 
-`mix quality` formats first; `precommit`'s steps are in `mix.exs` aliases.
-
 Deps come from Hex (no `pk_dep/3`). To test local core, use
 `{:phoenix_kit, path: "../phoenix_kit", override: true}` and `mix deps.get`,
 then revert **both** `mix.exs` and `mix.lock` before committing.
@@ -79,11 +76,8 @@ then revert **both** `mix.exs` and `mix.lock` before committing.
 - Register admin routes only through tabs' `live_view:` in `admin_tabs/0`;
   public routes only through `route_module/0` (`Web.Routes.generate/1`). Never
   hand-register them in a host router; see core's `guides/custom-admin-pages.md`.
-  Admin root: `/admin/newsletters/broadcasts`, tab `:admin_newsletters`,
-  priority 520, group `:admin_modules`. Child ids use `admin_newsletters_`;
-  URL segments use hyphens. Tabs cover broadcasts, layouts and verification;
-  new/edit/details tabs are hidden. Keep module-key callbacks and settings
-  consistent with `"newsletters"`.
+  Admin root: `/admin/newsletters/broadcasts`, tab `:admin_newsletters`. Child ids
+  use `admin_newsletters_`; URL segments use hyphens.
 - Preferences has its own public `live_session` in `Web.Routes` for token
   access without login. Its dashboard tab `:dashboard_newsletters_preferences`
   uses absolute `/newsletters/preferences`, group `:account`, **no `live_view`**,
@@ -153,7 +147,6 @@ The base `newsletters` key allows drafting, layouts, broadcast lists/counts.
 
 Without CRM permission, editor/verification offer roles only and reject crafted
 `crm_list` sources. Workers and the scheduled sweep have no viewer scope.
-Admin receives sub-keys through core boot grants, Owner through `"*"`.
 `migrate_legacy/0` / `PermissionBackfill` grants each sub-key once to roles
 holding the base key, flagged by `newsletters_{send,audiences}_backfilled`, set
 only after every grant succeeds so failures retry next boot.
@@ -312,7 +305,8 @@ footer), with Branding logo/accent. Never rebuild core chrome here or read/write
   `deliver_via_integration/3` documents for an unusable connection) cancel jobs
   without counter bumps; `{:delivery_exception, _}` (the mail may have gone
   out) too, with `Delivery.unknown_outcome_error/0`, which a resend skips.
-  Exhausted transient failures count as bounces. A raise on the last attempt
+  Exhausted transient failures count as bounces, except `{:not_sent, _}`, a crash
+  in core before any provider saw the mail. A raise on the last attempt
   records `failed` with no counter, then re-raises.
 - `process_scheduled_broadcasts/0` first repairs stuck `sending` broadcasts
   with one batch UPDATE, then sends due `scheduled` broadcasts. Inactive CRM
@@ -455,8 +449,7 @@ installs (core 3.0 no longer creates module tables).
   changes using the command in its header; never hand-edit it. Validate with
   `test/integration/{expected_schema,migrations_build_alone}_test.exs`.
   For objects still audited by core, update/exclude core's manifest first and
-  require that release, or repair may reject/revert the new shape. Core 2.52
-  removed its old template-FK target; do not reintroduce it.
+  require that release, or repair may reject/revert the new shape.
 - `Broadcast.column_widths/0`, `Delivery.column_widths/0`,
   `Layout.column_widths/0` set widths. `recipient_email` is
   `public.citext` even with a custom table prefix. Never restore removed
@@ -483,29 +476,24 @@ installs (core 3.0 no longer creates module tables).
   application config, scripted answers and call messages. Keep it aligned
   with the behaviour. Drive async starts via `start_via_event/1`; the fake
   finds the test owner through `$callers` from the async task.
-- Pure unit tests and statement-only `migrations_test.exs` need no Postgres;
-  real-DDL migration tests do.
-  Worker helpers marked `@doc false` provide direct unit-test seams.
 
 ## Commits & releases
 
 - Commit messages start with an action verb (`Add`, `Update`, `Fix`, `Remove`,
   `Merge`). Version/CHANGELOG changes belong in the upstream release commit,
   not feature PRs.
-- **Review files** (same rule as `phoenix_kit` core). Where a review goes depends on what was reviewed:
+- **Review files** (same rule as `phoenix_kit` core), written to a file, not only
+  said in the chat; one that fixed things names the commits:
+  - one PR: `dev_docs/pull_requests/{year}/{pr_number}-{slug}/{AGENT}_REVIEW.md`,
+    real PRs only. Several PRs: a file each, the summary in `reviews/`.
+  - a release (all since the last one): `dev_docs/release_reviews/{version}/{AGENT}_REVIEW.md`,
+    under the version it is for (`1.2.0`, no `v`), shared by every agent.
+  - anything else: `dev_docs/reviews/{YYYY-MM-DD}-{topic}/{AGENT}_REVIEW.md`.
 
-  | What was reviewed | Where the review goes |
-  |---|---|
-  | One pull request | `dev_docs/pull_requests/{year}/{pr_number}-{slug}/{AGENT}_REVIEW.md` |
-  | A release (everything since the last release, before the next) | `dev_docs/release_reviews/{version}/{AGENT}_REVIEW.md` |
-  | Anything else (direct commits, a batch of merges, a topic, a week) | `dev_docs/reviews/{YYYY-MM-DD}-{topic}/{AGENT}_REVIEW.md` |
-
-- ⚠️ **`dev_docs/pull_requests/` holds pull requests only.** Every folder in it starts with a real PR number. A review of anything that is not one PR goes to `release_reviews/` or `reviews/`. A review of several PRs at once writes one file per PR there and its summary in `reviews/`.
-- **Only `pull_requests/` has a `{year}/` level.** `release_reviews/` is by version (`1.2.0`, no `v`), `reviews/` by the day of the review and a topic (`2026-11-05-direct-commits`).
-- **A release review is filed under the version it is for**, not under a date. The folder is made when the first review is written, and is used by every agent reviewing that release.
-- **Each agent writes its own file** (`CLAUDE_REVIEW.md`, `CODEX_REVIEW.md`, `GEMINI_REVIEW.md`, …) and never edits another agent's. A second review of the same thing by the same agent is a new section in its own file, or a file with the date in its name (`CODEX_REVIEW_2026-11-21.md`). `FOLLOW_UP.md` beside the reviews records how each finding was resolved.
-- **A review is written to its file, not only said in the chat.** A review that fixed things names the commits.
-- **Severities:** `BUG - CRITICAL/HIGH/MEDIUM`, `IMPROVEMENT - HIGH/MEDIUM`, `NITPICK`.
+  Never edit another agent's file. A second review by the same agent is a new
+  section or a dated file (`CODEX_REVIEW_2026-11-21.md`). `FOLLOW_UP.md` beside
+  them records resolutions. Severities: `BUG - CRITICAL/HIGH/MEDIUM`,
+  `IMPROVEMENT - HIGH/MEDIUM`, `NITPICK`.
 - SemVer; version is single-sourced as `@version` in `mix.exs`. Release order:
   bump it; add `## x.y.z - YYYY-MM-DD` to `CHANGELOG.md`; pass `mix precommit`;
   commit (`Bump version to x.y.z`), push and verify; `mix hex.publish`;
@@ -516,12 +504,9 @@ installs (core 3.0 no longer creates module tables).
 
 ## Deferred work (do not implement incidentally)
 
-- Suppressed deliveries stay `pending` under cancelled broadcasts; finalization
-  and repair only operate on `sending`. Any reporting/resume feature reading
-  pending deliveries must join broadcast status. When such a feature needs a
-  terminal suppressed status, add `cancelled` with a backfill decision, excluded
-  from bounce counts and `non_terminal_broadcast_uuids_query/0`; never reuse
-  `failed`.
-- Large cancellations still wake queued jobs to skip. Consider
-  `Oban.cancel_all_jobs/1` when real send volume makes that cost material;
-  retain both worker guards to close execution races.
+- Suppressed deliveries stay `pending` under cancelled broadcasts, so any feature
+  reading pending deliveries must join broadcast status. If one needs a terminal
+  status, add `cancelled` with a backfill decision, excluded from bounce counts
+  and `non_terminal_broadcast_uuids_query/0`; never reuse `failed`.
+- Large cancellations still wake queued jobs to skip. `Oban.cancel_all_jobs/1`
+  would save that; keep both worker guards for the races.
