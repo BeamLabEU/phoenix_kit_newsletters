@@ -331,6 +331,16 @@ defmodule PhoenixKit.Newsletters do
     ]
   end
 
+  @doc """
+  Newsletters stores no `enc:v1:` encrypted columns in its own tables (send
+  credentials live in core's integrations table, and unsubscribe/preference
+  tokens are stateless signed tokens). Declaring `[]` lets core 3.14's
+  `mix phoenix_kit.integrations.rotate_key` know this module is accounted for
+  instead of warning and pausing for confirmation.
+  """
+  @impl PhoenixKit.Module
+  def encrypted_columns, do: []
+
   alias PhoenixKit.Newsletters.{
     Broadcast,
     Broadcaster,

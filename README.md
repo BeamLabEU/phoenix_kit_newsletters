@@ -9,7 +9,7 @@ Add to your `mix.exs`:
 ```elixir
 def deps do
   [
-    {:phoenix_kit_newsletters, "~> 0.7"}
+    {:phoenix_kit_newsletters, "~> 0.12"}
     # During development (before Hex publish):
     # {:phoenix_kit_newsletters, github: "BeamLabEU/phoenix_kit_newsletters"}
   ]
@@ -130,8 +130,9 @@ edited.
 
 Once a broadcast is `sent`, its details page can send the failed deliveries again, for when a
 broken connection has been fixed. Only deliveries known not to have reached a provider go out,
-so nobody who has the mail gets it twice. A delivery whose job ended without a result may have
-gone out, so it is left alone, and the page says how many there are.
+so nobody who has the mail gets it twice. A delivery whose job ended without a result, or whose
+provider stopped answering after the mail was handed over, may have gone out, so it is left
+alone, and the page says how many there are.
 
 Each email is rendered in the recipient's language (`RecipientLanguage`: a user's preferred locale; a
 CRM contact's `locale`, else the list's; else the site's content language):

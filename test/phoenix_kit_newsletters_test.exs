@@ -197,6 +197,11 @@ defmodule PhoenixKitNewslettersTest do
     test "route_module/0 returns Newsletters.Web.Routes" do
       assert Newsletters.route_module() == PhoenixKit.Newsletters.Web.Routes
     end
+
+    test "encrypted_columns/0 explicitly declares no encrypted columns" do
+      assert function_exported?(Newsletters, :encrypted_columns, 0)
+      assert Newsletters.encrypted_columns() == []
+    end
   end
 
   describe "enabled?" do

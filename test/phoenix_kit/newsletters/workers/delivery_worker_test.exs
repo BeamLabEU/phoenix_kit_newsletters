@@ -867,6 +867,44 @@ defmodule PhoenixKit.Newsletters.Workers.DeliveryWorkerTest do
     end
   end
 
+  describe "perform/1 — Swoosh API client disabled on the host" do
+    @describetag :requires_v158
+
+    defmodule DisabledApiClientRelay do
+      @moduledoc false
+      # Answers the way core's mailer does when `config :swoosh, :api_client` is off.
+      use Swoosh.Adapter
+
+      @impl true
+      def deliver(_email, _config), do: {:error, :swoosh_api_client_disabled}
+    end
+
+    setup do
+      previous = Application.get_env(:phoenix_kit, PhoenixKit.Mailer)
+      Application.put_env(:phoenix_kit, PhoenixKit.Mailer, adapter: DisabledApiClientRelay)
+      on_exit(fn -> Application.put_env(:phoenix_kit, PhoenixKit.Mailer, previous) end)
+    end
+
+    test "fails at once without counting a bounce, and stays resendable" do
+      user = create_user()
+      broadcast = create_broadcast(%{subject: "Hi", html_body: "<p>Hi</p>"})
+      delivery = create_delivery(broadcast, user)
+
+      capture_log(fn ->
+        assert {:cancel, reason} = DeliveryWorker.perform(job_for(delivery))
+        assert reason =~ "swoosh_api_client_disabled"
+      end)
+
+      assert %Delivery{status: "failed", error: ":swoosh_api_client_disabled", sent_at: nil} =
+               Repo.get(Delivery, delivery.uuid)
+
+      assert %Broadcast{status: "sent", sent_count: 0, bounced_count: 0} =
+               Repo.get(Broadcast, broadcast.uuid)
+
+      assert Repo.exists?(Delivery.resendable_query(broadcast.uuid))
+    end
+  end
+
   describe "perform/1 — a recipient who stopped being sendable after enqueue" do
     @describetag :requires_v158
     setup :set_swoosh_global

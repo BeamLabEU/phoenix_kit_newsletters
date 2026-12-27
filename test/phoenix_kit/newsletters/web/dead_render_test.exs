@@ -56,7 +56,8 @@ defmodule PhoenixKit.Newsletters.Web.DeadRenderTest do
       html = html_response(get(conn, "/layouts/#{layout.uuid}/edit"), 200)
 
       assert html =~ ~s(id="layout-form")
-      assert html =~ "dead_render_layout"
+      assert html =~ ~r{<span[^>]*id="pk-header-title"[^>]*>dead_render_layout</span>}
+      assert html =~ ~r{<span[^>]*class="sr-only"[^>]*>Edit dead_render_layout</span>}
     end
   end
 
@@ -151,8 +152,11 @@ defmodule PhoenixKit.Newsletters.Web.DeadRenderTest do
     end
 
     test "the edit-broadcast editor renders", %{conn: conn, broadcast: broadcast} do
-      assert html_response(get(conn, "/broadcasts/#{broadcast.uuid}/edit"), 200) =~
-               "Dead render"
+      html = html_response(get(conn, "/broadcasts/#{broadcast.uuid}/edit"), 200)
+
+      assert html =~ ~r{<a[^>]*id="pk-header-title"[^>]*>Dead render</a>}
+      assert html =~ ~s(href="#{Paths.broadcast_show(broadcast.uuid)}")
+      assert html =~ ~s(aria-label="Edit Dead render")
     end
 
     test "the details page renders", %{conn: conn, broadcast: broadcast} do

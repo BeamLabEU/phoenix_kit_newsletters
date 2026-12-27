@@ -7,6 +7,7 @@ No migration of its own. Requires PhoenixKit core 3.14.0 or later (`>= 3.14.0 an
 ### Changed
 
 - **The broadcast and layout edit pages are named by what they edit.** The header shows the broadcast's subject, linked to its details page, or the layout's name; the browser tab reads "Edit <name>". Both were just "Edit".
+- **`mix phoenix_kit.integrations.rotate_key` no longer warns about this module.** Newsletters stores no encrypted columns of its own, and now declares that through core 3.14's `encrypted_columns/0`, so key rotation runs without pausing for confirmation on its account.
 - The core floor is 3.14.0, the ecosystem-wide minimum; compatibility code for older cores is gone.
 
 ### Fixed
