@@ -1,0 +1,1568 @@
+## "msgid"s in this file come from POT (.pot) files.
+##
+## Do not add, change, or remove `msgid`s manually here as
+## they're tied to the ones in the corresponding POT file
+## (with the same domain).
+##
+## Use `mix gettext.extract --merge` or `mix gettext.merge`
+## to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+#: lib/phoenix_kit/newsletters/newsletters.ex:62
+#: lib/phoenix_kit/newsletters/web/broadcast_details.ex:52
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:66
+#: lib/phoenix_kit/newsletters/web/broadcasts.ex:46
+#: lib/phoenix_kit/newsletters/web/layouts_index.ex:42
+#: lib/phoenix_kit/newsletters/web/verification.ex:92
+#, elixir-autogen
+msgid "Newsletters"
+msgstr "Розсилки"
+
+#: lib/phoenix_kit/newsletters/newsletters.ex
+msgid "Broadcasts"
+msgstr "Випуски"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:61
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:150
+#: lib/phoenix_kit/newsletters/web/broadcasts.html.heex:30
+#: lib/phoenix_kit/newsletters/web/broadcasts.html.heex:72
+#, elixir-autogen
+msgid "New broadcast"
+msgstr "Новий випуск"
+
+#: lib/phoenix_kit/newsletters/newsletters.ex
+msgid "Edit broadcast"
+msgstr "Редагування випуску"
+
+#: lib/phoenix_kit/newsletters/web/layout_editor.ex:48
+#: lib/phoenix_kit/newsletters/web/layouts_index.ex:40
+#, elixir-autogen
+msgid "Layouts"
+msgstr "Макети"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:90
+#, elixir-autogen
+msgid "Address verification"
+msgstr "Перевірка адрес"
+
+#: lib/phoenix_kit/newsletters/web/layout_editor.ex:46
+#: lib/phoenix_kit/newsletters/web/layout_editor.ex:106
+#: lib/phoenix_kit/newsletters/web/layouts_index.html.heex:45
+#, elixir-autogen
+msgid "New layout"
+msgstr "Новий макет"
+
+#: lib/phoenix_kit/newsletters/newsletters.ex
+msgid "Edit layout"
+msgstr "Редагування макета"
+
+#: lib/phoenix_kit/newsletters/newsletters.ex
+msgid "Edit list"
+msgstr "Редагування списку"
+
+#: lib/phoenix_kit/newsletters/newsletters.ex
+msgid "List members"
+msgstr "Учасники списку"
+
+#: lib/phoenix_kit/newsletters/newsletters.ex
+msgid "Edit send profile"
+msgstr "Редагування профілю надсилання"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.ex:86
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:107
+#: lib/phoenix_kit/newsletters/web/broadcasts.ex:60
+#: lib/phoenix_kit/newsletters/web/layout_editor.ex:67
+#: lib/phoenix_kit/newsletters/web/layouts_index.ex:52
+#: lib/phoenix_kit/newsletters/web/verification.ex:74
+#, elixir-autogen
+msgid "Newsletters module is not enabled"
+msgstr "Модуль розсилок не ввімкнено"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:21
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:225
+#, elixir-autogen
+msgid "Cancel"
+msgstr "Скасувати"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:29
+#, elixir-autogen
+msgid "Loading..."
+msgstr "Завантаження..."
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:37
+#: lib/phoenix_kit/newsletters/web/layouts_index.html.heex:93
+#, elixir-autogen
+msgid "Edit"
+msgstr "Редагувати"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:92
+#, elixir-autogen
+msgid "Refresh"
+msgstr "Оновити"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:104
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:321
+#: lib/phoenix_kit/newsletters/web/broadcasts.ex:137
+#: lib/phoenix_kit/newsletters/web/broadcasts.html.heex:94
+#: lib/phoenix_kit/newsletters/web/layouts_index.html.heex:34
+#: lib/phoenix_kit/newsletters/web/layouts_index.html.heex:53
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:224
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:241
+#, elixir-autogen
+msgid "Status"
+msgstr "Статус"
+
+#: lib/phoenix_kit/newsletters/web/status_label.ex:11
+#, elixir-autogen
+msgid "Draft"
+msgstr "Чернетка"
+
+#: lib/phoenix_kit/newsletters/web/status_label.ex:12
+#, elixir-autogen
+msgid "Scheduled"
+msgstr "Запланований"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:88
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:255
+#: lib/phoenix_kit/newsletters/web/status_label.ex:13
+#, elixir-autogen
+msgid "Sending"
+msgstr "Надсилається"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.ex:515
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:210
+#: lib/phoenix_kit/newsletters/web/broadcasts.html.heex:54
+#: lib/phoenix_kit/newsletters/web/broadcasts.html.heex:95
+#, elixir-autogen
+msgid "Sent"
+msgstr "Надіслано"
+
+#: lib/phoenix_kit/newsletters/web/status_label.ex:17
+#, elixir-autogen
+msgid "Cancelled"
+msgstr "Скасований"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.ex:514
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:242
+#, elixir-autogen
+msgid "Pending"
+msgstr "Очікує"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.ex:516
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:214
+#: lib/phoenix_kit/newsletters/web/broadcasts.html.heex:55
+#: lib/phoenix_kit/newsletters/web/broadcasts.html.heex:97
+#, elixir-autogen
+msgid "Delivered"
+msgstr "Доставлено"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.ex:517
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:218
+#: lib/phoenix_kit/newsletters/web/broadcasts.html.heex:56
+#: lib/phoenix_kit/newsletters/web/broadcasts.html.heex:99
+#, elixir-autogen
+msgid "Opened"
+msgstr "Відкрито"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.ex:518
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:224
+#: lib/phoenix_kit/newsletters/web/broadcasts.html.heex:57
+#: lib/phoenix_kit/newsletters/web/broadcasts.html.heex:100
+#, elixir-autogen
+msgid "Bounced"
+msgstr "Повернуто"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.ex:519
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:230
+#: lib/phoenix_kit/newsletters/web/status_label.ex:18
+#, elixir-autogen
+msgid "Failed"
+msgstr "Помилка"
+
+#: lib/phoenix_kit/newsletters/web/broadcasts.ex:47
+#, elixir-autogen
+msgid "Create and manage email broadcasts"
+msgstr "Створення email-випусків та керування ними"
+
+#: lib/phoenix_kit/newsletters/web/broadcasts.ex:134
+#: lib/phoenix_kit/newsletters/web/layouts_index.html.heex:31
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:216
+#, elixir-autogen
+msgid "All statuses"
+msgstr "Усі статуси"
+
+#: lib/phoenix_kit/newsletters/web/broadcasts.html.heex:16
+#, elixir-autogen
+msgid "No broadcasts found"
+msgstr "Випусків не знайдено"
+
+#: lib/phoenix_kit/newsletters/web/broadcasts.html.heex:17
+#, elixir-autogen
+msgid "Create your first broadcast to get started."
+msgstr "Створіть свій перший випуск, щоб почати."
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:25
+#: lib/phoenix_kit/newsletters/web/broadcasts.html.heex:92
+#: lib/phoenix_kit/newsletters/web/form_errors.ex:51
+#, elixir-autogen
+msgid "Subject"
+msgstr "Тема"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:143
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:296
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:322
+#: lib/phoenix_kit/newsletters/web/broadcasts.html.heex:62
+#: lib/phoenix_kit/newsletters/web/broadcasts.html.heex:102
+#, elixir-autogen
+msgid "Sent at"
+msgstr "Дата надсилання"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.ex:350
+#: lib/phoenix_kit/newsletters/web/broadcast_details.ex:454
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:469
+#: lib/phoenix_kit/newsletters/web/send_error.ex:40
+#, elixir-autogen
+msgid "Broadcast not found"
+msgstr "Випуск не знайдено"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.ex:368
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:369
+#, elixir-autogen
+msgid "Broadcast is being sent"
+msgstr "Випуск надсилається"
+
+#: lib/phoenix_kit/newsletters/web/send_error.ex:49
+#, elixir-autogen
+msgid "Failed to send: %{reason}"
+msgstr "Не вдалося надіслати: %{reason}"
+
+#: lib/phoenix_kit/newsletters/web/send_error.ex:25
+#, elixir-autogen
+msgid "Cannot send: the CRM list is %{status}, not active."
+msgstr "Неможливо надіслати: список CRM неактивний (статус: %{status})."
+
+#: lib/phoenix_kit/newsletters/web/send_error.ex:29
+#, elixir-autogen
+msgid "Cannot send a broadcast with status %{status}."
+msgstr "Неможливо надіслати випуск зі статусом «%{status}»."
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:320
+#, elixir-autogen
+msgid "Please select a schedule date and time"
+msgstr "Виберіть дату й час надсилання"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:742
+#, elixir-autogen
+msgid "Broadcast saved as %{status}"
+msgstr "Випуск збережено зі статусом «%{status}»"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:783
+#: lib/phoenix_kit/newsletters/web/send_error.ex:45
+#, elixir-autogen
+msgid "Validation failed: %{errors}"
+msgstr "Помилка перевірки даних: %{errors}"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:64
+#, elixir-autogen
+msgid "Compose and send a broadcast email to your newsletter list"
+msgstr "Напишіть і надішліть випуск підписникам вашого списку"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:26
+#, elixir-autogen
+msgid "Enter email subject..."
+msgstr "Введіть тему листа..."
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:70
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:67
+#, elixir-autogen
+msgid "Select a list..."
+msgstr "Виберіть список..."
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:209
+#, elixir-autogen
+msgid "Content (Markdown)"
+msgstr "Вміст (Markdown)"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:218
+#, elixir-autogen
+msgid "Write your broadcast content in Markdown..."
+msgstr "Напишіть текст випуску в Markdown..."
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:236
+#, elixir-autogen
+msgid "Save draft"
+msgstr "Зберегти чернетку"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:257
+#, elixir-autogen
+msgid "Send now"
+msgstr "Надіслати зараз"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:279
+#, elixir-autogen
+msgid "Schedule"
+msgstr "Запланувати"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:295
+#: lib/phoenix_kit/newsletters/web/layout_editor.html.heex:177
+#, elixir-autogen
+msgid "Preview"
+msgstr "Попередній перегляд"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:325
+#, elixir-autogen
+msgid "Preview will appear here as you type"
+msgstr "Попередній перегляд з'явиться тут під час введення тексту"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.ex:126
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:49
+#, elixir-autogen
+msgid "Cancel broadcast"
+msgstr "Скасувати випуск"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.ex:136
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:70
+#, elixir-autogen
+msgid "Retry send"
+msgstr "Повторити надсилання"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.ex:139
+#, elixir-autogen
+msgid "This will retry sending the broadcast from the beginning."
+msgstr "Випуск буде надіслано повторно з самого початку."
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.ex:276
+#, elixir-autogen
+msgid "Broadcast cancelled"
+msgstr "Випуск скасовано"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:129
+#: lib/phoenix_kit/newsletters/web/form_errors.ex:57
+#, elixir-autogen
+msgid "Template"
+msgstr "Макет"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:206
+#, elixir-autogen
+msgid "Total recipients"
+msgstr "Усього одержувачів"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:272
+#, elixir-autogen
+msgid "Deliveries"
+msgstr "Доставки"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:284
+#, elixir-autogen
+msgid "No deliveries yet"
+msgstr "Доставок ще немає"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:320
+#, elixir-autogen
+msgid "Recipient"
+msgstr "Одержувач"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:298
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:323
+#, elixir-autogen
+msgid "Delivered at"
+msgstr "Дата доставки"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:301
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:324
+#, elixir-autogen
+msgid "Opened at"
+msgstr "Дата відкриття"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:304
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:325
+#, elixir-autogen
+msgid "Error"
+msgstr "Помилка"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.ex:50
+#, elixir-autogen, elixir-format
+msgid "Broadcast details"
+msgstr "Подробиці випуску"
+
+#: lib/phoenix_kit/newsletters/web/broadcasts.html.heex:20
+#, elixir-autogen, elixir-format
+msgid "Create first broadcast"
+msgstr "Створити перший випуск"
+
+#: lib/phoenix_kit/newsletters/web/broadcasts.html.heex:86
+#, elixir-autogen, elixir-format
+msgid "View"
+msgstr "Переглянути"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:873
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:69
+#, elixir-autogen, elixir-format
+msgid "%{name} (%{count} member)"
+msgid_plural "%{name} (%{count} members)"
+msgstr[0] "%{name} (%{count} учасник)"
+msgstr[1] "%{name} (%{count} учасники)"
+msgstr[2] "%{name} (%{count} учасників)"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.ex:520
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:236
+#, elixir-autogen, elixir-format
+msgid "Blocked"
+msgstr "Заблоковано"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:122
+#, elixir-autogen, elixir-format
+msgid "CRM"
+msgstr "CRM"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:53
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:69
+#: lib/phoenix_kit/newsletters/web/broadcasts.ex:150
+#: lib/phoenix_kit/newsletters/web/form_errors.ex:54
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:61
+#, elixir-autogen, elixir-format
+msgid "CRM list"
+msgstr "Список CRM"
+
+#: lib/phoenix_kit/newsletters/web/preference_center_live.html.heex:9
+#, elixir-autogen, elixir-format
+msgid "Choose which newsletters you'd like to receive."
+msgstr "Виберіть, які розсилки ви хочете отримувати."
+
+#: lib/phoenix_kit/newsletters/web/preference_center_live.ex:181
+#: lib/phoenix_kit/newsletters/web/preference_center_live.ex:195
+#, elixir-autogen, elixir-format
+msgid "Could not process that request — please try again."
+msgstr "Не вдалося обробити запит — спробуйте ще раз."
+
+#: lib/phoenix_kit/newsletters/web/preference_center_live.ex:162
+#, elixir-autogen, elixir-format
+msgid "Could not update that subscription — please try again."
+msgstr "Не вдалося оновити підписку — спробуйте ще раз."
+
+#: lib/phoenix_kit/newsletters/web/preference_center_live.ex:45
+#: lib/phoenix_kit/newsletters/web/preference_center_live.ex:128
+#: lib/phoenix_kit/newsletters/web/preference_center_live.html.heex:7
+#, elixir-autogen, elixir-format
+msgid "Email preferences"
+msgstr "Налаштування розсилок"
+
+#: lib/phoenix_kit/newsletters/web/preference_center_live.html.heex:32
+#, elixir-autogen, elixir-format
+msgid "If you have an account, you can log in to manage your subscriptions instead."
+msgstr "Якщо у вас є обліковий запис, ви можете увійти, щоб керувати своїми підписками."
+
+#: lib/phoenix_kit/newsletters/web/preference_center_live.html.heex:52
+#, elixir-autogen, elixir-format
+msgid "No subscribable newsletters are available right now."
+msgstr "Зараз немає розсилок, на які можна підписатися."
+
+#: lib/phoenix_kit/newsletters/web/preference_center_live.ex:111
+#, elixir-autogen, elixir-format
+msgid "Please log in to manage your email subscriptions"
+msgstr "Увійдіть, щоб керувати своїми підписками на розсилки"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:329
+#, elixir-autogen, elixir-format
+msgid "Please select a valid schedule date and time"
+msgstr "Виберіть правильні дату й час надсилання"
+
+#: lib/phoenix_kit/newsletters/web/preference_center_live.html.heex:47
+#, elixir-autogen, elixir-format
+msgid "Resubscribe"
+msgstr "Підписатися знову"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:36
+#, elixir-autogen, elixir-format
+msgid "Send to"
+msgstr "Кому"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:920
+#, elixir-autogen, elixir-format
+msgid "Sends at %{local} (%{tz}) · %{utc} UTC"
+msgstr "Буде надіслано %{local} (%{tz}) · %{utc} UTC"
+
+#: lib/phoenix_kit/newsletters/web/preference_center_live.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "Something went wrong loading your subscriptions. Please try again later."
+msgstr "Не вдалося завантажити ваші підписки. Спробуйте, будь ласка, пізніше."
+
+#: lib/phoenix_kit/newsletters/web/preference_center_live.html.heex:25
+#, elixir-autogen, elixir-format
+msgid "Subscription management isn't available right now. Please try again later."
+msgstr "Керування підписками зараз недоступне. Спробуйте, будь ласка, пізніше."
+
+#: lib/phoenix_kit/newsletters/web/preference_center_live.ex:167
+#, elixir-autogen, elixir-format
+msgid "That list is no longer available."
+msgstr "Цей список більше не доступний."
+
+#: lib/phoenix_kit/newsletters/web/preference_center_live.html.heex:31
+#, elixir-autogen, elixir-format
+msgid "This link is invalid or has expired."
+msgstr "Це посилання недійсне, або термін його дії минув."
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:181
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:75
+#, elixir-autogen, elixir-format
+msgid "This list is archived and cannot be sent to."
+msgstr "Цей список в архіві, тому надсилати випуски його підписникам не можна."
+
+#: lib/phoenix_kit/newsletters/web/preference_center_live.html.heex:83
+#, elixir-autogen, elixir-format
+msgid "Unsubscribe from all"
+msgstr "Відписатися від усіх розсилок"
+
+#: lib/phoenix_kit/newsletters/web/preference_center_live.html.heex:81
+#, elixir-autogen, elixir-format
+msgid "Unsubscribe from every newsletter list? You can resubscribe anytime from this page."
+msgstr "Відписатися від усіх списків розсилки? Ви зможете будь-коли підписатися знову на цій сторінці."
+
+#: lib/phoenix_kit/newsletters/web/preference_center_live.ex:190
+#, elixir-autogen, elixir-format
+msgid "Welcome back — you can now choose which lists to receive."
+msgstr "З поверненням! Тепер ви можете вибрати, які розсилки отримувати."
+
+#: lib/phoenix_kit/newsletters/web/preference_center_live.html.heex:44
+#, elixir-autogen, elixir-format
+msgid "You're unsubscribed from all newsletters."
+msgstr "Ви відписані від усіх розсилок."
+
+#: lib/phoenix_kit/newsletters/web/preference_center_live.ex:176
+#: lib/phoenix_kit/newsletters/web/unsubscribe_html/crm_unsubscribe.html.heex:17
+#, elixir-autogen, elixir-format
+msgid "You've been unsubscribed from all newsletters."
+msgstr "Ви відписалися від усіх розсилок."
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:185
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:127
+#, elixir-autogen, elixir-format
+msgid "%{count} selected role no longer exists"
+msgid_plural "%{count} selected roles no longer exist"
+msgstr[0] "%{count} вибрана роль більше не існує"
+msgstr[1] "%{count} вибрані ролі більше не існують"
+msgstr[2] "%{count} вибраних ролей більше не існує"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:116
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:119
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:44
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:90
+#: lib/phoenix_kit/newsletters/web/broadcasts.ex:151
+#: lib/phoenix_kit/newsletters/web/form_errors.ex:55
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:52
+#, elixir-autogen, elixir-format
+msgid "Roles"
+msgstr "Ролі"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:138
+#: lib/phoenix_kit/newsletters/web/broadcasts.html.heex:59
+#: lib/phoenix_kit/newsletters/web/broadcasts.html.heex:101
+#, elixir-autogen, elixir-format
+msgid "Scheduled at"
+msgstr "Заплановано на"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:100
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:274
+#: lib/phoenix_kit/newsletters/web/broadcasts.html.heex:40
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:193
+#, elixir-autogen, elixir-format
+msgid "Times shown in %{tz}"
+msgstr "Час вказано в часовому поясі %{tz}"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:110
+#: lib/phoenix_kit/newsletters/web/broadcasts.html.heex:53
+#: lib/phoenix_kit/newsletters/web/broadcasts.html.heex:93
+#, elixir-autogen, elixir-format
+msgid "Source"
+msgstr "Джерело"
+
+#: lib/phoenix_kit/newsletters/web/broadcasts.ex:154
+#, elixir-autogen, elixir-format
+msgid "Legacy list"
+msgstr "Застарілий список"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:864
+#, elixir-autogen, elixir-format
+msgid "%{name} (no longer selectable)"
+msgstr "%{name} (більше не можна вибрати)"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:195
+#, elixir-autogen, elixir-format
+msgid "Add files"
+msgstr "Додати файли"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:150
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:157
+#: lib/phoenix_kit/newsletters/web/form_errors.ex:56
+#, elixir-autogen, elixir-format
+msgid "Attachments"
+msgstr "Вкладення"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:200
+#, elixir-autogen, elixir-format
+msgid "Attachments total %{size} — large attachments can slow delivery."
+msgstr "Загальний розмір вкладень: %{size}. Великі вкладення можуть уповільнити доставку."
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:185
+#, elixir-autogen, elixir-format
+msgid "Remove attachment"
+msgstr "Видалити вкладення"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:170
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:178
+#, elixir-autogen, elixir-format
+msgid "missing file"
+msgstr "файл відсутній"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:885
+#, elixir-autogen, elixir-format
+msgid "%{name} (archived)"
+msgstr "%{name} (в архіві)"
+
+#: lib/phoenix_kit/newsletters/newsletters.ex:247
+#, elixir-autogen, elixir-format
+msgid "A broadcast sent without a layout of its own, in the standard layout"
+msgstr "Випуск без власного макета, у стандартному оформленні"
+
+#: lib/phoenix_kit/newsletters/web/layouts_index.html.heex:15
+#, elixir-autogen, elixir-format
+msgid "A broadcast without a layout is sent inside the site's standard email layout. A layout places the broadcast with {{{content}}} and can place the site's {{{header}}} and {{{footer}}}."
+msgstr "Випуск без макета надсилається у стандартному оформленні листів сайту. Макет розміщує випуск за допомогою {{{content}}} і може містити шапку {{{header}}} та підвал {{{footer}}} сайту."
+
+#: lib/phoenix_kit/newsletters/web/layouts_index.ex:132
+#: lib/phoenix_kit/newsletters/web/layouts_index.html.heex:29
+#, elixir-autogen, elixir-format
+msgid "Active"
+msgstr "Активний"
+
+#: lib/phoenix_kit/newsletters/web/layouts_index.html.heex:108
+#, elixir-autogen, elixir-format
+msgid "Archive"
+msgstr "Архівувати"
+
+#: lib/phoenix_kit/newsletters/web/layouts_index.html.heex:106
+#, elixir-autogen, elixir-format
+msgid "Archive this layout? Broadcasts already using it keep it."
+msgstr "Перемістити цей макет в архів? Випуски, які вже його використовують, збережуть його."
+
+#: lib/phoenix_kit/newsletters/web/layouts_index.ex:133
+#: lib/phoenix_kit/newsletters/web/layouts_index.html.heex:30
+#, elixir-autogen, elixir-format
+msgid "Archived"
+msgstr "В архіві"
+
+#: lib/phoenix_kit/newsletters/web/layouts_index.html.heex:66
+#, elixir-autogen, elixir-format
+msgid "Broadcasts use the standard email layout until you add one."
+msgstr "Поки ви не додасте макет, випуски використовують стандартне оформлення листів."
+
+#: lib/phoenix_kit/newsletters/web/layouts_index.ex:79
+#, elixir-autogen, elixir-format
+msgid "Could not archive the layout"
+msgstr "Не вдалося перемістити макет в архів"
+
+#: lib/phoenix_kit/newsletters/web/layouts_index.ex:97
+#, elixir-autogen, elixir-format
+msgid "Could not restore the layout"
+msgstr "Не вдалося відновити макет"
+
+#: lib/phoenix_kit/newsletters/web/layouts_index.ex:120
+#, elixir-autogen, elixir-format
+msgid "Could not update the default layout"
+msgstr "Не вдалося змінити макет за замовчуванням"
+
+#: lib/phoenix_kit/newsletters/web/layouts_index.html.heex:82
+#, elixir-autogen, elixir-format
+msgid "Default"
+msgstr "За замовчуванням"
+
+#: lib/phoenix_kit/newsletters/web/layouts_index.ex:104
+#, elixir-autogen, elixir-format
+msgid "Default layout updated"
+msgstr "Макет за замовчуванням змінено"
+
+#: lib/phoenix_kit/newsletters/web/form_errors.ex:50
+#: lib/phoenix_kit/newsletters/web/layout_editor.html.heex:106
+#, elixir-autogen, elixir-format
+msgid "Display name"
+msgstr "Відображувана назва"
+
+#: lib/phoenix_kit/newsletters/web/form_errors.ex:52
+#: lib/phoenix_kit/newsletters/web/layout_editor.html.heex:140
+#, elixir-autogen, elixir-format
+msgid "HTML"
+msgstr "HTML"
+
+#: lib/phoenix_kit/newsletters/render.ex:250
+#: lib/phoenix_kit/newsletters/render.ex:256
+#, elixir-autogen, elixir-format
+msgid "Hello {{name}},"
+msgstr "Вітаємо, {{name}}!"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:298
+#, elixir-autogen, elixir-format
+msgid "Language"
+msgstr "Мова"
+
+#: lib/phoenix_kit/newsletters/web/layouts_index.html.heex:52
+#, elixir-autogen, elixir-format
+msgid "Languages"
+msgstr "Мови"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:141
+#, elixir-autogen, elixir-format
+msgid "Layout"
+msgstr "Макет"
+
+#: lib/phoenix_kit/newsletters/web/layouts_index.ex:77
+#, elixir-autogen, elixir-format
+msgid "Layout archived"
+msgstr "Макет переміщено в архів"
+
+#: lib/phoenix_kit/newsletters/web/layout_editor.ex:78
+#, elixir-autogen, elixir-format
+msgid "Layout not found"
+msgstr "Макет не знайдено"
+
+#: lib/phoenix_kit/newsletters/web/layouts_index.ex:86
+#, elixir-autogen, elixir-format
+msgid "Layout restored"
+msgstr "Макет відновлено"
+
+#: lib/phoenix_kit/newsletters/web/layout_editor.ex:169
+#, elixir-autogen, elixir-format
+msgid "Layout saved"
+msgstr "Макет збережено"
+
+#: lib/phoenix_kit/newsletters/web/layouts_index.html.heex:100
+#, elixir-autogen, elixir-format
+msgid "Make default"
+msgstr "Зробити макетом за замовчуванням"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:148
+#, elixir-autogen, elixir-format
+msgid "Manage layouts"
+msgstr "Керувати макетами"
+
+#: lib/phoenix_kit/newsletters/web/layout_editor.html.heex:125
+#, elixir-autogen, elixir-format
+msgid "Must contain {{subject}}, the broadcast's own subject. Leave blank to send the broadcast's subject unchanged."
+msgstr "Має містити {{subject}} — тему самого випуску. Залиште порожнім, щоб надсилати тему випуску без змін."
+
+#: lib/phoenix_kit/newsletters/web/form_errors.ex:49
+#: lib/phoenix_kit/newsletters/web/layout_editor.html.heex:42
+#: lib/phoenix_kit/newsletters/web/layouts_index.html.heex:51
+#, elixir-autogen, elixir-format
+msgid "Name"
+msgstr "Назва"
+
+#: lib/phoenix_kit/newsletters/web/layouts_index.ex:116
+#, elixir-autogen, elixir-format
+msgid "New broadcasts now start with the standard layout"
+msgstr "Тепер для нових випусків за замовчуванням вибрано стандартне оформлення"
+
+#: lib/phoenix_kit/newsletters/newsletters.ex:245
+#, elixir-autogen, elixir-format
+msgid "Newsletter broadcast"
+msgstr "Випуск розсилки"
+
+#: lib/phoenix_kit/newsletters/web/layout_editor.html.heex:187
+#, elixir-autogen, elixir-format
+msgid "No HTML in this language yet"
+msgstr "Для цієї мови ще немає HTML"
+
+#: lib/phoenix_kit/newsletters/web/layouts_index.html.heex:65
+#, elixir-autogen, elixir-format
+msgid "No layouts found"
+msgstr "Макетів не знайдено"
+
+#: lib/phoenix_kit/newsletters/web/layouts_index.ex:107
+#, elixir-autogen, elixir-format
+msgid "Only an active layout can be the default"
+msgstr "За замовчуванням може бути лише активний макет"
+
+#: lib/phoenix_kit/newsletters/render.ex:247
+#, elixir-autogen, elixir-format
+msgid "Our latest news"
+msgstr "Наші останні новини"
+
+#: lib/phoenix_kit/newsletters/web/layouts_index.html.heex:115
+#, elixir-autogen, elixir-format
+msgid "Restore"
+msgstr "Відновити"
+
+#: lib/phoenix_kit/newsletters/web/layout_editor.ex:357
+#, elixir-autogen, elixir-format
+msgid "Sample broadcast"
+msgstr "Приклад випуску"
+
+#: lib/phoenix_kit/newsletters/web/layout_editor.ex:329
+#, elixir-autogen, elixir-format
+msgid "Sample subject"
+msgstr "Приклад теми"
+
+#: lib/phoenix_kit/newsletters/web/layout_editor.html.heex:173
+#, elixir-autogen, elixir-format
+msgid "Save layout"
+msgstr "Зберегти макет"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:142
+#, elixir-autogen, elixir-format
+msgid "Standard email layout"
+msgstr "Стандартне оформлення листів"
+
+#: lib/phoenix_kit/newsletters/web/layout_editor.html.heex:120
+#, elixir-autogen, elixir-format
+msgid "Subject pattern (optional)"
+msgstr "Шаблон теми (необов'язково)"
+
+#: lib/phoenix_kit/newsletters/web/form_errors.ex:53
+#, elixir-autogen, elixir-format
+msgid "Text"
+msgstr "Текст"
+
+#: lib/phoenix_kit/newsletters/web/layout_editor.html.heex:161
+#, elixir-autogen, elixir-format
+msgid "Text (kept for reference)"
+msgstr "Текст (збережено для довідки)"
+
+#: lib/phoenix_kit/newsletters/web/layouts_index.ex:41
+#, elixir-autogen, elixir-format
+msgid "The HTML your broadcasts are sent inside"
+msgstr "HTML, у який вставляються ваші випуски"
+
+#: lib/phoenix_kit/newsletters/render.ex:252
+#: lib/phoenix_kit/newsletters/render.ex:258
+#: lib/phoenix_kit/newsletters/web/layout_editor.ex:359
+#, elixir-autogen, elixir-format
+msgid "This is where the broadcast's own text goes."
+msgstr "Тут буде текст самого випуску."
+
+#: lib/phoenix_kit/newsletters/render.ex:254
+#: lib/phoenix_kit/newsletters/render.ex:403
+#: lib/phoenix_kit/newsletters/web/layout_editor.ex:396
+#: lib/phoenix_kit/newsletters/web/unsubscribe_html/role_optout_unsubscribe.html.heex:33
+#, elixir-autogen, elixir-format
+msgid "Unsubscribe"
+msgstr "Відписатися"
+
+#: lib/phoenix_kit/newsletters/web/layouts_index.html.heex:40
+#, elixir-autogen, elixir-format
+msgid "Use the standard layout by default"
+msgstr "Використовувати стандартне оформлення за замовчуванням"
+
+#: lib/phoenix_kit/newsletters/web/layout_editor.html.heex:146
+#, elixir-autogen, elixir-format
+msgid "{{{content}}} is the broadcast. Also available: {{{header}}}, {{{footer}}}, {{logo_url}}, {{accent_color}}, {{site_name}}, {{site_url}}, {{subject}}, {{name}}, {{email}}, {{unsubscribe_url}}, {{preferences_url}}."
+msgstr "{{{content}}} — це випуск. Також доступні: {{{header}}}, {{{footer}}}, {{logo_url}}, {{accent_color}}, {{site_name}}, {{site_url}}, {{subject}}, {{name}}, {{email}}, {{unsubscribe_url}}, {{preferences_url}}."
+
+#: lib/phoenix_kit/newsletters/web/layouts_index.ex:93
+#, elixir-autogen, elixir-format
+msgid "A system email carried over for old broadcasts stays archived"
+msgstr "Системний лист, перенесений для старих випусків, залишається в архіві"
+
+#: lib/phoenix_kit/newsletters/web/layouts_index.html.heex:85
+#, elixir-autogen, elixir-format
+msgid "System email"
+msgstr "Системний лист"
+
+#: lib/phoenix_kit/newsletters/layout.ex:540
+#, elixir-autogen, elixir-format
+msgid "a carried-over system email stays archived"
+msgstr "перенесений системний лист залишається в архіві"
+
+#: lib/phoenix_kit/newsletters/layout.ex:483
+#: lib/phoenix_kit/newsletters/web/form_errors.ex:14
+#, elixir-autogen, elixir-format
+msgid "can't be blank"
+msgstr "поле не може бути порожнім"
+
+#: lib/phoenix_kit/newsletters/layout.ex:528
+#, elixir-autogen, elixir-format
+msgid "must contain {{subject}} (missing in %{language})"
+msgstr "має містити {{subject}} (немає для мови: %{language})"
+
+#: lib/phoenix_kit/newsletters/layout.ex:448
+#, elixir-autogen, elixir-format
+msgid "must map each language to text"
+msgstr "кожній мові має відповідати текст"
+
+#: lib/phoenix_kit/newsletters/layout.ex:493
+#, elixir-autogen, elixir-format
+msgid "must place the broadcast with {{{content}}} (missing in %{language})"
+msgstr "має розміщувати випуск за допомогою {{{content}}} (немає для мови: %{language})"
+
+#: lib/phoenix_kit/newsletters/web/broadcasts.html.heex:36
+#, elixir-autogen, elixir-format
+msgid "Choose another status to see more broadcasts."
+msgstr "Виберіть інший статус, щоб побачити інші випуски."
+
+#: lib/phoenix_kit/newsletters/web/broadcasts.html.heex:35
+#, elixir-autogen, elixir-format
+msgid "No broadcasts with this status"
+msgstr "Немає випусків із цим статусом"
+
+#: lib/phoenix_kit/newsletters/layout.ex:504
+#, elixir-autogen, elixir-format
+msgid "at least one language must place the broadcast with {{{content}}}"
+msgstr "принаймні одна мова має розміщувати випуск за допомогою {{{content}}}"
+
+#: lib/phoenix_kit/newsletters/web/layout_editor.html.heex:47
+#, elixir-autogen, elixir-format
+msgid "Lowercase Latin letters, numbers and underscores; starts with a letter. For example: monthly_news."
+msgstr "Малі латинські літери, цифри та підкреслення; перший символ — літера. Наприклад: monthly_news."
+
+#: lib/phoenix_kit/newsletters/web/layout_editor.html.heex:53
+#, elixir-autogen, elixir-format
+msgid "Suggested name:"
+msgstr "Пропонована назва:"
+
+#: lib/phoenix_kit/newsletters/web/layout_editor.html.heex:60
+#, elixir-autogen, elixir-format
+msgid "Use this name"
+msgstr "Використати цю назву"
+
+#: lib/phoenix_kit/newsletters/layout.ex:104
+#, elixir-autogen, elixir-format
+msgid "must use only lowercase Latin letters, numbers and underscores, and start with a letter (for example monthly_news)"
+msgstr "можна використовувати лише малі латинські літери, цифри та підкреслення, першою має бути літера (наприклад, monthly_news)"
+
+#: lib/phoenix_kit/newsletters/web/layout_editor.html.heex:84
+#, elixir-autogen, elixir-format
+msgid "not a site language"
+msgstr "не є мовою сайту"
+
+#: lib/phoenix_kit/newsletters/web/layout_editor.html.heex:111
+#: lib/phoenix_kit/newsletters/web/layout_editor.html.heex:131
+#: lib/phoenix_kit/newsletters/web/layout_editor.html.heex:152
+#: lib/phoenix_kit/newsletters/web/layout_editor.html.heex:168
+#, elixir-autogen, elixir-format
+msgid "Not editable here: in this field the language is stored under another tab."
+msgstr "Тут не редагується: у цьому полі ця мова зберігається на іншій вкладці."
+
+#: lib/phoenix_kit/newsletters/web/layout_editor.html.heex:96
+#, elixir-autogen, elixir-format
+msgid "This subject is stored under %{key}, but a send reads the subject in the language of the HTML, so it is never used. Copy it to the right language tab, or clear it to remove it."
+msgstr "Ця тема збережена під ключем %{key}, але під час надсилання тему беруть тією мовою, якою заповнено HTML, тому ця тема ніколи не використовується. Скопіюйте її на вкладку потрібної мови або очистьте, щоб видалити."
+
+#: lib/phoenix_kit/newsletters/web/layout_editor.html.heex:81
+#, elixir-autogen, elixir-format
+msgid "subject not used by sends"
+msgstr "тема не використовується під час надсилання"
+
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:107
+#, elixir-autogen, elixir-format
+msgid "%{count} sendable address"
+msgid_plural "%{count} sendable addresses"
+msgstr[0] "%{count} адреса для надсилання"
+msgstr[1] "%{count} адреси для надсилання"
+msgstr[2] "%{count} адрес для надсилання"
+
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:26
+#, elixir-autogen, elixir-format
+msgid "Address verification is switched off. The verification engine has to be switched on for this page to work."
+msgstr "Перевірку адрес вимкнено. Щоб ця сторінка працювала, потрібно ввімкнути рушій перевірки."
+
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:44
+#, elixir-autogen, elixir-format
+msgid "Audience"
+msgstr "Аудиторія"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:91
+#, elixir-autogen, elixir-format
+msgid "Check the addresses of a broadcast audience"
+msgstr "Перевірка адрес аудиторії випуску"
+
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:206
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:244
+#, elixir-autogen, elixir-format
+msgid "Checked"
+msgstr "Перевірено"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:602
+#, elixir-autogen, elixir-format
+msgid "Could not start the verification"
+msgstr "Не вдалося запустити перевірку"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:645
+#, elixir-autogen, elixir-format
+msgid "DNS error"
+msgstr "Помилка DNS"
+
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:268
+#, elixir-autogen, elixir-format
+msgid "Disposable"
+msgstr "Одноразова"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:643
+#, elixir-autogen, elixir-format
+msgid "Disposable domain"
+msgstr "Одноразовий домен"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:627
+#, elixir-autogen, elixir-format
+msgid "Domain OK (no SMTP)"
+msgstr "Домен OK (без SMTP)"
+
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:240
+#, elixir-autogen, elixir-format
+msgid "Email"
+msgstr "Email"
+
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:243
+#, elixir-autogen, elixir-format
+msgid "Flags"
+msgstr "Ознаки"
+
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:262
+#, elixir-autogen, elixir-format
+msgid "Free"
+msgstr "Безкоштовна"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:623
+#, elixir-autogen, elixir-format
+msgid "Invalid"
+msgstr "Недійсна"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:641
+#, elixir-autogen, elixir-format
+msgid "Invalid syntax"
+msgstr "Неправильний синтаксис"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:647
+#, elixir-autogen, elixir-format
+msgid "Mailbox not probed (SMTP check is off)"
+msgstr "Скриньку не перевірено (перевірку SMTP вимкнено)"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:649
+#, elixir-autogen, elixir-format
+msgid "Mailbox not probed (SMTP error)"
+msgstr "Скриньку не перевірено (помилка SMTP)"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:648
+#, elixir-autogen, elixir-format
+msgid "Mailbox not probed (SMTP unavailable)"
+msgstr "Скриньку не перевірено (SMTP недоступний)"
+
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:98
+#, elixir-autogen, elixir-format
+msgid "No addresses to verify"
+msgstr "Немає адрес для перевірки"
+
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:280
+#, elixir-autogen, elixir-format
+msgid "No addresses with this status."
+msgstr "Немає адрес із цим статусом."
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:626
+#, elixir-autogen, elixir-format
+msgid "Not checked"
+msgstr "Не перевірена"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:625
+#, elixir-autogen, elixir-format
+msgid "Not sure"
+msgstr "Під сумнівом"
+
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:100
+#, elixir-autogen, elixir-format
+msgid "Pick a CRM list or roles that have subscribed members with an email address."
+msgstr "Виберіть список CRM або ролі, у яких є підписані учасники з адресою електронної пошти."
+
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:205
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:242
+#, elixir-autogen, elixir-format
+msgid "Reason"
+msgstr "Причина"
+
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:265
+#, elixir-autogen, elixir-format
+msgid "Role"
+msgstr "Службова"
+
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:120
+#, elixir-autogen, elixir-format
+msgid "Starting..."
+msgstr "Запуск..."
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:624
+#, elixir-autogen, elixir-format
+msgid "Temporary problem"
+msgstr "Тимчасова проблема"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:596
+#, elixir-autogen, elixir-format
+msgid "The address verification engine is not available"
+msgstr "Рушій перевірки адрес недоступний"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:588
+#, elixir-autogen, elixir-format
+msgid "The audience is too large for one batch (at most %{max} addresses)"
+msgstr "Аудиторія завелика для одного пакета (щонайбільше %{max} адрес)"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:644
+#, elixir-autogen, elixir-format
+msgid "The domain accepts no mail"
+msgstr "Домен не приймає пошту"
+
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:36
+#, elixir-autogen, elixir-format
+msgid "The host's Oban configuration does not declare the queue the verification engine runs its batches in, so a started batch would never run. Add that queue (its name is in the engine's documentation) to the Oban queues of the host application."
+msgstr "У налаштуваннях Oban хост-застосунку не оголошено чергу, у якій рушій перевірки виконує пакети, тому запущений пакет ніколи не виконається. Додайте цю чергу (її назву вказано в документації рушія) до черг Oban хост-застосунку."
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:585
+#, elixir-autogen, elixir-format
+msgid "There are no sendable addresses to verify"
+msgstr "Немає придатних для надсилання адрес, які можна перевірити"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:642
+#, elixir-autogen, elixir-format
+msgid "Unknown top-level domain"
+msgstr "Невідомий домен верхнього рівня"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:622
+#, elixir-autogen, elixir-format
+msgid "Valid"
+msgstr "Дійсна"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:255
+#, elixir-autogen, elixir-format
+msgid "Verification started"
+msgstr "Перевірку запущено"
+
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:122
+#, elixir-autogen, elixir-format
+msgid "Verify the list"
+msgstr "Перевірити список"
+
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:129
+#, elixir-autogen, elixir-format
+msgid "Verifying: %{processed} of %{total}"
+msgstr "Перевірка: %{processed} із %{total}"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:594
+#, elixir-autogen, elixir-format
+msgid "A verification of this audience is already running"
+msgstr "Перевірка цієї аудиторії вже виконується"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:600
+#, elixir-autogen, elixir-format
+msgid "The verification failed to start: the verification engine reported an error"
+msgstr "Не вдалося запустити перевірку: рушій перевірки повідомив про помилку"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:597
+#, elixir-autogen, elixir-format
+msgid "Address verification is switched off"
+msgstr "Перевірку адрес вимкнено"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:646
+#, elixir-autogen, elixir-format
+msgid "Verification failed, will need a re-run"
+msgstr "Перевірка не вдалася, потрібен повторний запуск"
+
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:143
+#, elixir-autogen, elixir-format
+msgid "%{count} address waiting for the SMTP check"
+msgid_plural "%{count} addresses waiting for the SMTP check"
+msgstr[0] "%{count} адреса очікує на перевірку SMTP"
+msgstr[1] "%{count} адреси очікують на перевірку SMTP"
+msgstr[2] "%{count} адрес очікують на перевірку SMTP"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:651
+#, elixir-autogen, elixir-format
+msgid "Catch-all"
+msgstr "Catch-all"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:657
+#, elixir-autogen, elixir-format
+msgid "Could not connect to the mail server"
+msgstr "Не вдалося з'єднатися з поштовим сервером"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:654
+#, elixir-autogen, elixir-format
+msgid "Greylisted"
+msgstr "Сірий список (повторити пізніше)"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:655
+#, elixir-autogen, elixir-format
+msgid "Mail server blocked the check"
+msgstr "Поштовий сервер заблокував перевірку"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:658
+#, elixir-autogen, elixir-format
+msgid "Mail server rejected the sender"
+msgstr "Поштовий сервер відхилив відправника"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:652
+#, elixir-autogen, elixir-format
+msgid "Mailbox does not exist"
+msgstr "Скриньки не існує"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:653
+#, elixir-autogen, elixir-format
+msgid "Mailbox is full"
+msgstr "Скринька переповнена"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:656
+#, elixir-autogen, elixir-format
+msgid "SMTP check timed out"
+msgstr "Перевищено час очікування перевірки SMTP"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:628
+#, elixir-autogen, elixir-format
+msgid "Waiting for SMTP"
+msgstr "Очікує SMTP"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:650
+#, elixir-autogen, elixir-format
+msgid "Waiting for the SMTP check"
+msgstr "Очікує на перевірку SMTP"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:660
+#, elixir-autogen, elixir-format
+msgid "Mail server reset the connection"
+msgstr "Поштовий сервер розірвав з'єднання"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:659
+#, elixir-autogen, elixir-format
+msgid "Mailbox confirmed by the SMTP check"
+msgstr "Скриньку підтверджено перевіркою SMTP"
+
+#: lib/phoenix_kit/newsletters/web/verification.ex:80
+#: lib/phoenix_kit/newsletters/web/verification.ex:185
+#, elixir-autogen, elixir-format
+msgid "You don't have permission to see broadcast recipients"
+msgstr "У вас немає дозволу переглядати одержувачів випусків"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:281
+#, elixir-autogen, elixir-format
+msgid "You don't have permission to see this broadcast's recipients"
+msgstr "У вас немає дозволу переглядати одержувачів цього випуску"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.ex:302
+#: lib/phoenix_kit/newsletters/web/broadcast_details.ex:316
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:492
+#, elixir-autogen, elixir-format
+msgid "You don't have permission to send broadcasts"
+msgstr "У вас немає дозволу надсилати випуски"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.ex:320
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:504
+#, elixir-autogen, elixir-format
+msgid "You don't have permission to use CRM lists"
+msgstr "У вас немає дозволу використовувати списки CRM"
+
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:159
+#, elixir-autogen, elixir-format
+msgid "SMTP is waiting for the runner"
+msgstr "Перевірка SMTP чекає на виконавця"
+
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:156
+#, elixir-autogen, elixir-format
+msgid "SMTP is waiting for the runner - see the verification settings"
+msgstr "Перевірка SMTP чекає на виконавця — див. налаштування перевірки"
+
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:17
+#, elixir-autogen, elixir-format
+msgid "The address verification engine is not available. Set :email_verification_engine for :phoenix_kit_newsletters to an engine module in the host application's configuration, then come back."
+msgstr "Рушій перевірки адрес недоступний. Вкажіть модуль рушія в параметрі :email_verification_engine для :phoenix_kit_newsletters у конфігурації хост-застосунку та поверніться на цю сторінку."
+
+#: lib/phoenix_kit/newsletters/web/unsubscribe_html/crm_unsubscribe.html.heex:4
+#: lib/phoenix_kit/newsletters/web/unsubscribe_html/role_optout_unsubscribe.html.heex:4
+#, elixir-autogen, elixir-format
+msgid "Manage email subscriptions"
+msgstr "Керування підписками на розсилки"
+
+#: lib/phoenix_kit/newsletters/web/unsubscribe_html/crm_unsubscribe.html.heex:44
+#, elixir-autogen, elixir-format
+msgid "OR"
+msgstr "АБО"
+
+#: lib/phoenix_kit/newsletters/web/unsubscribe_html/crm_unsubscribe.html.heex:9
+#: lib/phoenix_kit/newsletters/web/unsubscribe_html/role_optout_unsubscribe.html.heex:9
+#, elixir-autogen, elixir-format
+msgid "This unsubscribe link is no longer valid."
+msgstr "Це посилання для відписки більше не дійсне."
+
+#: lib/phoenix_kit/newsletters/web/unsubscribe_html/crm_unsubscribe.html.heex:23
+#, elixir-autogen, elixir-format
+msgid "Unsubscribe from %{list}?"
+msgstr "Відписатися від списку «%{list}»?"
+
+#: lib/phoenix_kit/newsletters/web/unsubscribe_html/crm_unsubscribe.html.heex:52
+#, elixir-autogen, elixir-format
+msgid "Unsubscribe from all newsletters"
+msgstr "Відписатися від усіх розсилок"
+
+#: lib/phoenix_kit/newsletters/web/unsubscribe_html/role_optout_unsubscribe.html.heex:19
+#, elixir-autogen, elixir-format
+msgid "Unsubscribe from these newsletters?"
+msgstr "Відписатися від цих розсилок?"
+
+#: lib/phoenix_kit/newsletters/web/unsubscribe_html/crm_unsubscribe.html.heex:37
+#, elixir-autogen, elixir-format
+msgid "Unsubscribe from this list"
+msgstr "Відписатися від цього списку"
+
+#: lib/phoenix_kit/newsletters/web/unsubscribe_html/crm_unsubscribe.html.heex:13
+#: lib/phoenix_kit/newsletters/web/unsubscribe_html/role_optout_unsubscribe.html.heex:13
+#, elixir-autogen, elixir-format
+msgid "We could not unsubscribe you right now. Please try again."
+msgstr "Зараз не вдалося відписати вас. Спробуйте, будь ласка, ще раз."
+
+#: lib/phoenix_kit/newsletters/web/unsubscribe_html/crm_unsubscribe.html.heex:25
+#, elixir-autogen, elixir-format
+msgid "You were already unsubscribed from %{list}."
+msgstr "Ви вже відписані від списку «%{list}»."
+
+#: lib/phoenix_kit/newsletters/web/unsubscribe_html/role_optout_unsubscribe.html.heex:21
+#, elixir-autogen, elixir-format
+msgid "You've already unsubscribed from these newsletters."
+msgstr "Ви вже відписалися від цих розсилок."
+
+#: lib/phoenix_kit/newsletters/web/unsubscribe_html/crm_unsubscribe.html.heex:27
+#, elixir-autogen, elixir-format
+msgid "You've been unsubscribed from %{list}."
+msgstr "Ви відписалися від списку «%{list}»."
+
+#: lib/phoenix_kit/newsletters/web/unsubscribe_html/role_optout_unsubscribe.html.heex:23
+#, elixir-autogen, elixir-format
+msgid "You've been unsubscribed from these newsletters."
+msgstr "Ви відписалися від цих розсилок."
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.ex:284
+#, elixir-autogen, elixir-format
+msgid "A broadcast with status %{status} cannot be cancelled."
+msgstr "Випуск зі статусом «%{status}» не можна скасувати."
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:463
+#, elixir-autogen, elixir-format
+msgid "Only a draft can be edited"
+msgstr "Редагувати можна лише чернетку"
+
+#: lib/phoenix_kit/newsletters/web/broadcasts.html.heex:152
+#, elixir-autogen, elixir-format
+msgid "broadcasts"
+msgstr "випусків"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:363
+#, elixir-autogen, elixir-format
+msgid "deliveries"
+msgstr "доставок"
+
+#: lib/phoenix_kit/newsletters/web/form_errors.ex:16
+#, elixir-autogen, elixir-format
+msgid "does not exist"
+msgstr "не існує"
+
+#: lib/phoenix_kit/newsletters/web/form_errors.ex:15
+#, elixir-autogen, elixir-format
+msgid "is invalid"
+msgstr "неправильне значення"
+
+#: lib/phoenix_kit/newsletters/broadcast.ex:175
+#, elixir-autogen, elixir-format
+msgid "must be a list of valid file uuids"
+msgstr "потрібен список правильних UUID файлів"
+
+#: lib/phoenix_kit/newsletters/broadcast.ex:201
+#, elixir-autogen, elixir-format
+msgid "select at least one role"
+msgstr "виберіть щонайменше одну роль"
+
+#: lib/phoenix_kit/newsletters/web/form_errors.ex:17
+#, elixir-autogen, elixir-format
+msgid "should be at least %{count} character(s)"
+msgstr "мінімальна довжина — %{count} симв."
+
+#: lib/phoenix_kit/newsletters/web/form_errors.ex:18
+#, elixir-autogen, elixir-format
+msgid "should be at most %{count} character(s)"
+msgstr "максимальна довжина — %{count} симв."
+
+#: lib/phoenix_kit/newsletters/web/form_errors.ex:19
+#, elixir-autogen, elixir-format
+msgid "should have at most %{count} item(s)"
+msgstr "щонайбільше %{count} елем."
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:263
+#, elixir-autogen, elixir-format
+msgid "%{count} failed delivery may have gone out, so it cannot be resent."
+msgid_plural "%{count} failed deliveries may have gone out, so they cannot be resent."
+msgstr[0] "%{count} невдала доставка могла все ж відбутися, тому її не можна повторити."
+msgstr[1] "%{count} невдалі доставки могли все ж відбутися, тому їх не можна повторити."
+msgstr[2] "%{count} невдалих доставок могли все ж відбутися, тому їх не можна повторити."
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.ex:151
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:83
+#, elixir-autogen, elixir-format
+msgid "Resend failed deliveries"
+msgstr "Повторити невдалі доставки"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.ex:392
+#, elixir-autogen, elixir-format
+msgid "Resending %{count} failed delivery"
+msgid_plural "Resending %{count} failed deliveries"
+msgstr[0] "Повторно надсилається %{count} лист, який не вдалося доставити"
+msgstr[1] "Повторно надсилаються %{count} листи, які не вдалося доставити"
+msgstr[2] "Повторно надсилається %{count} листів, які не вдалося доставити"
+
+#: lib/phoenix_kit/newsletters/web/send_error.ex:42
+#, elixir-autogen, elixir-format
+msgid "There are no failed deliveries to resend."
+msgstr "Немає невдалих доставок, які можна повторити."
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.ex:154
+#, elixir-autogen, elixir-format
+msgid "This sends the broadcast again to the %{count} recipient whose delivery failed. Nobody else is mailed, and anyone who can no longer receive it is skipped."
+msgid_plural "This sends the broadcast again to the %{count} recipients whose delivery failed. Nobody else is mailed, and anyone who can no longer receive it is skipped."
+msgstr[0] "Випуск буде повторно надіслано %{count} одержувачу, якому його не вдалося доставити. Більше нікому листи не надсилаються, а тих, хто вже не може його отримати, буде пропущено."
+msgstr[1] "Випуск буде повторно надіслано %{count} одержувачам, яким його не вдалося доставити. Більше нікому листи не надсилаються, а тих, хто вже не може його отримати, буде пропущено."
+msgstr[2] "Випуск буде повторно надіслано %{count} одержувачам, яким його не вдалося доставити. Більше нікому листи не надсилаються, а тих, хто вже не може його отримати, буде пропущено."
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:193
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:78
+#, elixir-autogen, elixir-format
+msgid "%{count} member: %{sendable} sendable, %{no_email} no email, %{unsendable} unsubscribed/opted-out"
+msgid_plural "%{count} members: %{sendable} sendable, %{no_email} no email, %{unsendable} unsubscribed/opted-out"
+msgstr[0] "%{count} учасник: для надсилання — %{sendable}, без email — %{no_email}, відписалися — %{unsendable}"
+msgstr[1] "%{count} учасники: для надсилання — %{sendable}, без email — %{no_email}, відписалися — %{unsendable}"
+msgstr[2] "%{count} учасників: для надсилання — %{sendable}, без email — %{no_email}, відписалися — %{unsendable}"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.ex:257
+#, elixir-autogen, elixir-format
+msgid "A broadcast with status %{status} cannot go back to draft."
+msgstr "Випуск зі статусом «%{status}» не можна повернути в чернетки."
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:59
+#, elixir-autogen, elixir-format
+msgid "Back to draft"
+msgstr "Повернути в чернетки"
+
+#: lib/phoenix_kit/newsletters/web/preference_center_live.html.heex:20
+#, elixir-autogen, elixir-format
+msgid "Confirm your email address to manage your subscriptions."
+msgstr "Підтвердьте адресу електронної пошти, щоб керувати своїми підписками."
+
+#: lib/phoenix_kit/newsletters/newsletters.ex:64
+#, elixir-autogen, elixir-format
+msgid "Email broadcasts and subscription management"
+msgstr "Розсилки електронною поштою та керування підписками"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:255
+#, elixir-autogen, elixir-format
+msgid "Message"
+msgstr "Повідомлення"
+
+#: lib/phoenix_kit/newsletters/web/send_error.ex:35
+#, elixir-autogen, elixir-format
+msgid "Nobody in this audience can receive it right now, so nothing was sent."
+msgstr "Зараз ніхто з цієї аудиторії не може його отримати, тому нічого не надіслано."
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:340
+#, elixir-autogen, elixir-format
+msgid "Please choose a time in the future"
+msgstr "Виберіть час у майбутньому"
+
+#: lib/phoenix_kit/newsletters/newsletters.ex:79
+#, elixir-autogen, elixir-format
+msgid "See recipients"
+msgstr "Перегляд одержувачів"
+
+#: lib/phoenix_kit/newsletters/newsletters.ex:81
+#, elixir-autogen, elixir-format
+msgid "See the recipient addresses of a broadcast and use the address verification page"
+msgstr "Перегляд адрес одержувачів випуску та сторінка перевірки адрес"
+
+#: lib/phoenix_kit/newsletters/newsletters.ex:75
+#, elixir-autogen, elixir-format
+msgid "Send a broadcast now, schedule it, or retry a failed send"
+msgstr "Надсилання випуску зараз, за розкладом або повторно після помилки"
+
+#: lib/phoenix_kit/newsletters/newsletters.ex:74
+#, elixir-autogen, elixir-format
+msgid "Send broadcasts"
+msgstr "Надсилання випусків"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.ex:237
+#, elixir-autogen, elixir-format
+msgid "This broadcast will never go out. A cancelled broadcast cannot be edited or sent."
+msgstr "Цей випуск ніколи не буде надіслано. Скасований випуск не можна редагувати чи надсилати."
+
+#: lib/phoenix_kit/newsletters/web/broadcast_details.ex:241
+#, elixir-autogen, elixir-format
+msgid "This will stop any remaining deliveries. A cancelled broadcast cannot be resumed."
+msgstr "Решту доставок буде зупинено. Скасований випуск не можна відновити."
+
+#: lib/phoenix_kit/newsletters/web/send_error.ex:38
+#, elixir-autogen, elixir-format
+msgid "Write the email body before sending."
+msgstr "Напишіть текст листа перед надсиланням."
+
+#: lib/phoenix_kit/newsletters/web/send_error.ex:52
+#, elixir-autogen, elixir-format
+msgid "archived"
+msgstr "в архіві"
+
+#: lib/phoenix_kit/newsletters/web/layouts_index.html.heex:55
+#: lib/phoenix_kit/newsletters/web/layouts_index.html.heex:89
+#, elixir-autogen, elixir-format
+msgid "Actions"
+msgstr "Дії"
+
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:163
+#, elixir-autogen, elixir-format
+msgid "Last verification finished: %{at} (%{count} address)"
+msgid_plural "Last verification finished: %{at} (%{count} addresses)"
+msgstr[0] "Останню перевірку завершено: %{at} (%{count} адреса)"
+msgstr[1] "Останню перевірку завершено: %{at} (%{count} адреси)"
+msgstr[2] "Останню перевірку завершено: %{at} (%{count} адрес)"
+
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:171
+#, elixir-autogen, elixir-format
+msgid "The last verification was cancelled after %{processed} of %{count} address"
+msgid_plural "The last verification was cancelled after %{processed} of %{count} addresses"
+msgstr[0] "Останню перевірку скасовано після %{processed} із %{count} адреси"
+msgstr[1] "Останню перевірку скасовано після %{processed} із %{count} адрес"
+msgstr[2] "Останню перевірку скасовано після %{processed} із %{count} адрес"
+
+#: lib/phoenix_kit/newsletters/web/status_label.ex:16
+#, elixir-autogen, elixir-format
+msgctxt "broadcast status"
+msgid "Sent"
+msgstr "Надісланий"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:119
+#, elixir-autogen, elixir-format
+msgid "%{count} user is left out: their email address is not confirmed"
+msgid_plural "%{count} users are left out: their email addresses are not confirmed"
+msgstr[0] "%{count} користувача пропущено: адресу електронної пошти не підтверджено"
+msgstr[1] "%{count} користувачів пропущено: адреси електронної пошти не підтверджено"
+msgstr[2] "%{count} користувачів пропущено: адреси електронної пошти не підтверджено"
+
+#: lib/phoenix_kit/newsletters/web/verification.html.heex:291
+#, elixir-autogen, elixir-format
+msgid "addresses"
+msgstr "адрес"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:105
+#, elixir-autogen, elixir-format
+msgid "%{count} user: %{sendable} sendable, %{no_email} no email, %{unconfirmed} not confirmed, %{unsendable} unsubscribed/opted-out"
+msgid_plural "%{count} users: %{sendable} sendable, %{no_email} no email, %{unconfirmed} not confirmed, %{unsendable} unsubscribed/opted-out"
+msgstr[0] "%{count} користувач: для надсилання — %{sendable}, без email — %{no_email}, не підтверджено — %{unconfirmed}, відписалися — %{unsendable}"
+msgstr[1] "%{count} користувачі: для надсилання — %{sendable}, без email — %{no_email}, не підтверджено — %{unconfirmed}, відписалися — %{unsendable}"
+msgstr[2] "%{count} користувачів: для надсилання — %{sendable}, без email — %{no_email}, не підтверджено — %{unconfirmed}, відписалися — %{unsendable}"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:297
+#: lib/phoenix_kit/newsletters/web/layout_editor.ex:122
+#, elixir-autogen, elixir-format
+msgid "Edit %{name}"
+msgstr "Редагувати: %{name}"
+
+#: lib/phoenix_kit/newsletters/web/broadcast_editor.ex:294
+#, elixir-autogen, elixir-format
+msgid "Untitled"
+msgstr "Без назви"

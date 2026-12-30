@@ -185,7 +185,7 @@ defmodule PhoenixKit.Newsletters.Web.UnsubscribeLanguageTest do
   end
 
   test "every string on these pages is translated" do
-    for locale <- ~w(ru et), msgid <- @public_msgids do
+    for locale <- ~w(ru et uk), msgid <- @public_msgids do
       translated =
         Gettext.with_locale(NewslettersGettext, locale, fn ->
           Gettext.dgettext(NewslettersGettext, "default", msgid, list: "x")

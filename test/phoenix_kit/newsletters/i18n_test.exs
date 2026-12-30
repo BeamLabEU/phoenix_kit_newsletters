@@ -57,22 +57,21 @@ defmodule PhoenixKit.Newsletters.I18nTest do
       end
     end
 
-    test "every tab label has a non-identity ru translation (drift guard)" do
-      Gettext.put_locale(NewslettersGettext, "ru")
-
-      for tab <- Newsletters.admin_tabs() do
+    test "every tab label has a non-identity ru and uk translation (drift guard)" do
+      for locale <- ["ru", "uk"], tab <- Newsletters.admin_tabs() do
+        Gettext.put_locale(NewslettersGettext, locale)
         translated = Tab.localized_label(tab)
 
         refute translated == tab.label,
-               "Tab #{inspect(tab.id)} label #{inspect(tab.label)} has no ru " <>
-                 "translation in priv/gettext/ru/LC_MESSAGES/default.po. " <>
+               "Tab #{inspect(tab.id)} label #{inspect(tab.label)} has no #{locale} " <>
+                 "translation in priv/gettext/#{locale}/LC_MESSAGES/default.po. " <>
                  "Add the msgid to default.pot and run `mix gettext.merge priv/gettext`."
       end
     end
   end
 
   describe "catalogue parity" do
-    @locales ["en", "et", "ru"]
+    @locales ["en", "et", "ru", "uk"]
 
     defp msgids(path) do
       path
@@ -121,6 +120,100 @@ defmodule PhoenixKit.Newsletters.I18nTest do
     end
   end
 
+  describe "Ukrainian catalogue" do
+    @pot "priv/gettext/default.pot"
+    @uk "priv/gettext/uk/LC_MESSAGES/default.po"
+
+    defp messages(path), do: Expo.PO.parse_file!(path).messages
+
+    defp key(message) do
+      {message.msgctxt && IO.iodata_to_binary(message.msgctxt),
+       IO.iodata_to_binary(message.msgid)}
+    end
+
+    defp translations(%Expo.Message.Singular{msgstr: msgstr}), do: [IO.iodata_to_binary(msgstr)]
+
+    defp translations(%Expo.Message.Plural{msgstr: forms}),
+      do: Enum.map(forms, fn {_index, msgstr} -> IO.iodata_to_binary(msgstr) end)
+
+    defp placeholders(text) do
+      ~r/%\{\w+\}|\{\{\{?\w+\}?\}\}/ |> Regex.scan(text) |> List.flatten() |> Enum.sort()
+    end
+
+    test "has exactly the msgids of default.pot" do
+      assert MapSet.new(messages(@uk), &key/1) == MapSet.new(messages(@pot), &key/1)
+    end
+
+    test "has no empty or fuzzy entry" do
+      for message <- messages(@uk) do
+        refute Expo.Message.has_flag?(message, "fuzzy"), "fuzzy: #{inspect(key(message))}"
+        refute "" in translations(message), "empty: #{inspect(key(message))}"
+      end
+    end
+
+    test "keeps the placeholders of every msgid, in every plural form" do
+      for message <- messages(@uk) do
+        {_context, msgid} = key(message)
+
+        expected =
+          case message do
+            %Expo.Message.Plural{msgid_plural: plural} ->
+              placeholders(IO.iodata_to_binary(plural))
+
+            _ ->
+              placeholders(msgid)
+          end
+
+        for translation <- translations(message) do
+          assert placeholders(translation) == expected,
+                 "#{inspect(msgid)} -> #{inspect(translation)}"
+        end
+      end
+    end
+
+    test "fills in all three plural forms" do
+      for message <- messages(@uk), match?(%Expo.Message.Plural{}, message) do
+        assert length(translations(message)) == 3, inspect(key(message))
+      end
+
+      for {count, text} <- [
+            {1, "1 адреса для надсилання"},
+            {3, "3 адреси для надсилання"},
+            {11, "11 адрес для надсилання"},
+            {21, "21 адреса для надсилання"}
+          ] do
+        assert Gettext.with_locale(NewslettersGettext, "uk", fn ->
+                 Gettext.dngettext(
+                   NewslettersGettext,
+                   "default",
+                   "%{count} sendable address",
+                   "%{count} sendable addresses",
+                   count
+                 )
+               end) == text
+      end
+    end
+
+    test "translates what a recipient reads" do
+      Gettext.put_locale(NewslettersGettext, "uk")
+
+      for {msgid, text} <- [
+            {"Unsubscribe", "Відписатися"},
+            {"Email preferences", "Налаштування розсилок"},
+            {"Resubscribe", "Підписатися знову"}
+          ] do
+        assert Gettext.dgettext(NewslettersGettext, "default", msgid) == text
+      end
+    end
+
+    test "resolves the parent tab to 'Розсилки'" do
+      Gettext.put_locale(NewslettersGettext, "uk")
+
+      parent = Enum.find(Newsletters.admin_tabs(), &(&1.id == :admin_newsletters))
+      assert Tab.localized_label(parent) == "Розсилки"
+    end
+  end
+
   describe "address verification messages" do
     alias PhoenixKit.Newsletters.Web.Verification
 
@@ -128,7 +221,8 @@ defmodule PhoenixKit.Newsletters.I18nTest do
       for {locale, text} <- [
             {"en", "Verification failed, will need a re-run"},
             {"et", "Kontroll ebaõnnestus, vaja uuesti käivitada"},
-            {"ru", "Проверка не удалась, нужен повторный запуск"}
+            {"ru", "Проверка не удалась, нужен повторный запуск"},
+            {"uk", "Перевірка не вдалася, потрібен повторний запуск"}
           ] do
         Gettext.put_locale(NewslettersGettext, locale)
         assert Verification.reason_label("job_failed") == text, locale
