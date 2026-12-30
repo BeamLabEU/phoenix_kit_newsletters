@@ -38,7 +38,7 @@ defmodule PhoenixKit.Newsletters.Web.FormErrorsTest do
   end
 
   test "every Ecto message it lists has a translation in every locale" do
-    for locale <- ~w(et ru), message <- FormErrors.ecto_messages() do
+    for locale <- ~w(et ru uk), message <- FormErrors.ecto_messages() do
       translated =
         in_locale(locale, fn -> FormErrors.translate({message, count: 3}) end)
 

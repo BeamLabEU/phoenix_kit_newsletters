@@ -113,7 +113,7 @@ then revert **both** `mix.exs` and `mix.lock` before committing.
   redirects to `/` (a site may have no route there under its prefix).
   `enabled?/0` reads `newsletters_enabled` (default `false`), rescuing exceptions
   to `false` without catching `:exit`.
-- Gettext backend: `PhoenixKit.Newsletters.Gettext`, locales `en`, `et`, `ru`.
+- Gettext backend: `PhoenixKit.Newsletters.Gettext`, locales `en`, `et`, `ru`, `uk`.
   Every `Tab.new!` supplies `gettext_backend:`. Hand-list new tab labels in
   the "Sidebar tab labels" block of `priv/gettext/default.pot` (the extractor
   misses them), then `mix gettext.extract --merge`. `I18nTest` requires
