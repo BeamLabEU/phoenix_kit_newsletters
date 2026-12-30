@@ -49,3 +49,13 @@ text is understandable.
 layout by default" and "New broadcasts now start with the standard layout" say
 "стандартний макет". They are the same thing. "Оформлення" is the better word,
 because the standard one is not a "макет" the admin can open. Left to the author.
+
+## Second look, 2026-12-30: `fd64f2f1`
+
+The author pushed one more commit after this review. It changes Ukrainian wording
+and one sentence of `AGENTS.md`, keeps every placeholder and plural form, and
+resolves findings 2 and 3. The date columns now have headers of their own ("Дата
+надсилання"), so they no longer repeat the counters'. Merged.
+
+Finding 1 came back: the new `AGENTS.md` sentence is 6 bytes longer, which made the
+merged file 32770 bytes. The commit after the merge trims another 8.

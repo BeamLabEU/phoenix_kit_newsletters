@@ -5,7 +5,7 @@ below 32 KiB: working rules and invariants, no history or API detail.
 
 ## Project & navigation
 
-This is a library implementing `PhoenixKit.Module`, not a standalone Phoenix
+A library implementing `PhoenixKit.Module`, not a standalone Phoenix
 app. It borrows the host's Repo, Mailer, Endpoint, Oban, Users and Settings.
 Module key and permission base: `"newsletters"`; settings prefix: `newsletters_`.
 Core's scheduled-jobs worker calls `enabled?/0` and
