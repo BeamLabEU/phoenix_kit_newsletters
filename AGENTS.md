@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guidance for AI agents working on `phoenix_kit_newsletters`. Keep this file
+Guidance for AI agents on `phoenix_kit_newsletters`. Keep this file
 below 32 KiB: working rules and invariants, no history or API detail.
 
 ## Project & navigation
