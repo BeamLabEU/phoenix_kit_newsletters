@@ -185,7 +185,7 @@ msgstr "Помилка"
 #: lib/phoenix_kit/newsletters/web/broadcasts.ex:47
 #, elixir-autogen
 msgid "Create and manage email broadcasts"
-msgstr "Створення поштових випусків та керування ними"
+msgstr "Створення email-випусків та керування ними"
 
 #: lib/phoenix_kit/newsletters/web/broadcasts.ex:134
 #: lib/phoenix_kit/newsletters/web/layouts_index.html.heex:31
@@ -218,7 +218,7 @@ msgstr "Тема"
 #: lib/phoenix_kit/newsletters/web/broadcasts.html.heex:102
 #, elixir-autogen
 msgid "Sent at"
-msgstr "Надіслано"
+msgstr "Дата надсилання"
 
 #: lib/phoenix_kit/newsletters/web/broadcast_details.ex:350
 #: lib/phoenix_kit/newsletters/web/broadcast_details.ex:454
@@ -242,7 +242,7 @@ msgstr "Не вдалося надіслати: %{reason}"
 #: lib/phoenix_kit/newsletters/web/send_error.ex:25
 #, elixir-autogen
 msgid "Cannot send: the CRM list is %{status}, not active."
-msgstr "Неможливо надіслати: список CRM не активний (статус: %{status})."
+msgstr "Неможливо надіслати: список CRM неактивний (статус: %{status})."
 
 #: lib/phoenix_kit/newsletters/web/send_error.ex:29
 #, elixir-autogen
@@ -343,7 +343,7 @@ msgstr "Випуск скасовано"
 #: lib/phoenix_kit/newsletters/web/form_errors.ex:57
 #, elixir-autogen
 msgid "Template"
-msgstr "Шаблон"
+msgstr "Макет"
 
 #: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:206
 #, elixir-autogen
@@ -369,13 +369,13 @@ msgstr "Одержувач"
 #: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:323
 #, elixir-autogen
 msgid "Delivered at"
-msgstr "Доставлено"
+msgstr "Дата доставки"
 
 #: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:301
 #: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:324
 #, elixir-autogen
 msgid "Opened at"
-msgstr "Відкрито"
+msgstr "Дата відкриття"
 
 #: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:304
 #: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:325
@@ -509,7 +509,7 @@ msgstr "Це посилання недійсне, або термін його �
 #: lib/phoenix_kit/newsletters/web/broadcast_editor.html.heex:75
 #, elixir-autogen, elixir-format
 msgid "This list is archived and cannot be sent to."
-msgstr "Цей список в архіві, тому надсилати на нього не можна."
+msgstr "Цей список в архіві, тому надсилати випуски його підписникам не можна."
 
 #: lib/phoenix_kit/newsletters/web/preference_center_live.html.heex:83
 #, elixir-autogen, elixir-format
@@ -524,7 +524,7 @@ msgstr "Відписатися від усіх списків розсилки? 
 #: lib/phoenix_kit/newsletters/web/preference_center_live.ex:190
 #, elixir-autogen, elixir-format
 msgid "Welcome back — you can now choose which lists to receive."
-msgstr "З поверненням! Тепер ви можете вибрати, які списки отримувати."
+msgstr "З поверненням! Тепер ви можете вибрати, які розсилки отримувати."
 
 #: lib/phoenix_kit/newsletters/web/preference_center_live.html.heex:44
 #, elixir-autogen, elixir-format
@@ -762,7 +762,7 @@ msgstr "Назва"
 #: lib/phoenix_kit/newsletters/web/layouts_index.ex:116
 #, elixir-autogen, elixir-format
 msgid "New broadcasts now start with the standard layout"
-msgstr "Нові випуски тепер починаються зі стандартного макета"
+msgstr "Тепер для нових випусків за замовчуванням вибрано стандартне оформлення"
 
 #: lib/phoenix_kit/newsletters/newsletters.ex:245
 #, elixir-autogen, elixir-format
@@ -852,7 +852,7 @@ msgstr "Відписатися"
 #: lib/phoenix_kit/newsletters/web/layouts_index.html.heex:40
 #, elixir-autogen, elixir-format
 msgid "Use the standard layout by default"
-msgstr "Використовувати стандартний макет за замовчуванням"
+msgstr "Використовувати стандартне оформлення за замовчуванням"
 
 #: lib/phoenix_kit/newsletters/web/layout_editor.html.heex:146
 #, elixir-autogen, elixir-format
@@ -946,7 +946,7 @@ msgstr "Тут не редагується: у цьому полі ця мова
 #: lib/phoenix_kit/newsletters/web/layout_editor.html.heex:96
 #, elixir-autogen, elixir-format
 msgid "This subject is stored under %{key}, but a send reads the subject in the language of the HTML, so it is never used. Copy it to the right language tab, or clear it to remove it."
-msgstr "Ця тема збережена під ключем %{key}, але під час надсилання тема читається мовою HTML, тому вона ніколи не використовується. Скопіюйте її на вкладку потрібної мови або очистьте, щоб видалити."
+msgstr "Ця тема збережена під ключем %{key}, але під час надсилання тему беруть тією мовою, якою заповнено HTML, тому ця тема ніколи не використовується. Скопіюйте її на вкладку потрібної мови або очистьте, щоб видалити."
 
 #: lib/phoenix_kit/newsletters/web/layout_editor.html.heex:81
 #, elixir-autogen, elixir-format
@@ -974,7 +974,7 @@ msgstr "Аудиторія"
 #: lib/phoenix_kit/newsletters/web/verification.ex:91
 #, elixir-autogen, elixir-format
 msgid "Check the addresses of a broadcast audience"
-msgstr "Перевірка адрес аудиторії розсилки"
+msgstr "Перевірка адрес аудиторії випуску"
 
 #: lib/phoenix_kit/newsletters/web/verification.html.heex:206
 #: lib/phoenix_kit/newsletters/web/verification.html.heex:244
@@ -1116,7 +1116,7 @@ msgstr "У налаштуваннях Oban хост-застосунку не о
 #: lib/phoenix_kit/newsletters/web/verification.ex:585
 #, elixir-autogen, elixir-format
 msgid "There are no sendable addresses to verify"
-msgstr "Немає адрес, на які можна надсилати, для перевірки"
+msgstr "Немає придатних для надсилання адрес, які можна перевірити"
 
 #: lib/phoenix_kit/newsletters/web/verification.ex:642
 #, elixir-autogen, elixir-format
@@ -1392,15 +1392,15 @@ msgstr "щонайбільше %{count} елем."
 #, elixir-autogen, elixir-format
 msgid "%{count} failed delivery may have gone out, so it cannot be resent."
 msgid_plural "%{count} failed deliveries may have gone out, so they cannot be resent."
-msgstr[0] "%{count} невдала доставка могла все ж відбутися, тому її не можна надіслати повторно."
-msgstr[1] "%{count} невдалі доставки могли все ж відбутися, тому їх не можна надіслати повторно."
-msgstr[2] "%{count} невдалих доставок могли все ж відбутися, тому їх не можна надіслати повторно."
+msgstr[0] "%{count} невдала доставка могла все ж відбутися, тому її не можна повторити."
+msgstr[1] "%{count} невдалі доставки могли все ж відбутися, тому їх не можна повторити."
+msgstr[2] "%{count} невдалих доставок могли все ж відбутися, тому їх не можна повторити."
 
 #: lib/phoenix_kit/newsletters/web/broadcast_details.ex:151
 #: lib/phoenix_kit/newsletters/web/broadcast_details.html.heex:83
 #, elixir-autogen, elixir-format
 msgid "Resend failed deliveries"
-msgstr "Надіслати повторно за невдалими доставками"
+msgstr "Повторити невдалі доставки"
 
 #: lib/phoenix_kit/newsletters/web/broadcast_details.ex:392
 #, elixir-autogen, elixir-format
@@ -1413,7 +1413,7 @@ msgstr[2] "Повторно надсилається %{count} листів, як
 #: lib/phoenix_kit/newsletters/web/send_error.ex:42
 #, elixir-autogen, elixir-format
 msgid "There are no failed deliveries to resend."
-msgstr "Немає невдалих доставок для повторного надсилання."
+msgstr "Немає невдалих доставок, які можна повторити."
 
 #: lib/phoenix_kit/newsletters/web/broadcast_details.ex:154
 #, elixir-autogen, elixir-format
