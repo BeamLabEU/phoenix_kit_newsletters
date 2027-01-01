@@ -12,8 +12,8 @@ Core's scheduled-jobs worker calls `enabled?/0` and
 `process_scheduled_broadcasts/0` on its periodic tick.
 
 `PhoenixKit.Newsletters.Application` supervises **only** `AttachmentCache`,
-the ETS table owner. Keep other processes out of this supervision tree;
-background email work goes through Oban, never bare `Task`s.
+the ETS table owner. Add no other process to it; background email work goes
+through Oban, never bare `Task`s.
 
 Most source lives under `lib/phoenix_kit/newsletters/`:
 
@@ -31,8 +31,8 @@ Most source lives under `lib/phoenix_kit/newsletters/`:
 
 Keep core's range `>= 3.15.0 and < 4.0.0` (ecosystem-wide minimum). Do not
 narrow to one minor with a three-segment `~>` (`CorePinConformanceTest`).
-Raise the floor for a required core API/migration, or when the ecosystem-wide minimum moves.
-`phoenix_kit_templates` is a direct dependency because rendering calls its substitution API.
+Raise the floor for a required core API/migration, or with that minimum.
+`phoenix_kit_templates` is a direct dependency: rendering calls its substitution API.
 
 CRM (`PhoenixKitCRM.*`) and core's Emails module are runtime soft dependencies:
 guard references with `Code.ensure_loaded?/1` and call through `apply/3`
@@ -119,7 +119,7 @@ then revert **both** `mix.exs` and `mix.lock` before committing.
   misses them), then `mix gettext.extract --merge`. `I18nTest` requires
   non-identity `ru` and `uk` translations for tab labels.
 - No JS hooks currently. New hooks ship via `js_sources/0` under a namespaced
-  global, never inline `<script>` (morphdom does not execute inserted scripts).
+  global, never inline `<script>` (morphdom does not run it).
   `css_sources/0` returns `[:phoenix_kit_newsletters]`.
 - Store UTC; display in `Web.Timezone.viewer_tz/1` (profile `user_timezone` →
   setting `time_zone` → `"0"`) through `Timezone.format_datetime/2`, in the
@@ -271,8 +271,7 @@ footer), with Branding logo/accent. Never rebuild core chrome here or read/write
   No `newsletters_rate_limit` setting exists; do not re-add it.
 - Worker sends only `pending` deliveries (`guard_unsent/1`). It re-reads the
   broadcast and sends **only under `"sending"`** (`@sendable_broadcast_statuses`,
-  `guard_broadcast_sendable/1`). Keep this an allow-list: new statuses must
-  stall rather than accidentally send.
+  `guard_broadcast_sendable/1`). Keep this an allow-list: new statuses stall.
 - **Recheck immediately before sending** (`recheck_broadcast_sendable/1`
   before `send_email/7`): recipient lookup, rendering and attachment downloads
   can take seconds. Cancellation only writes the broadcast row, leaving queued
@@ -290,9 +289,9 @@ footer), with Branding logo/accent. Never rebuild core chrome here or read/write
   legacy `PhoenixKit.Mailer.deliver_email/1`. Sender falls back to
   `from_email` / `from_name` (`noreply@example.com` / `Newsletter`). Add
   `List-Unsubscribe` and `List-Unsubscribe-Post` when a one-click URL resolves.
-  Resolve attachments last; warn/drop unreadable files instead of failing.
+  Resolve attachments last; warn/drop unreadable files.
 - SMTP may return a raw receipt string. `extract_message_id/1` must **never
-  raise** after provider acceptance: that would retry and duplicate email.
+  raise** after acceptance: a retry duplicates the email.
   `record_accepted/3` keeps that promise for the whole write: past acceptance
   the job never fails. Core's `suppressed: true` answers reached nobody, so they
   record `blocked` and store no id (it is a constant, and `message_id` is unique).
@@ -310,10 +309,11 @@ footer), with Branding logo/accent. Never rebuild core chrome here or read/write
   records `failed` with no counter, then re-raises.
 - `process_scheduled_broadcasts/0` first repairs stuck `sending` broadcasts
   with one batch UPDATE, then sends due `scheduled` broadcasts. Inactive CRM
-  lists mark the broadcast `failed` (retryable), avoiding failure every tick.
-  The repair first fails `pending` rows of a broadcast with no incomplete job
+  lists mark the broadcast `failed` (retryable), not failing every tick.
+  The repair first fails `pending` rows of a broadcast with no unfinished job
   left (a killed node, a job cancelled by hand), through `Oban.Repo` for the
-  host's prefix, and skips this when no Oban runs on the node.
+  host's prefix, if Oban runs on the node. Never name the `suspended` job
+  state: Oban schemas before v14 refuse it.
 - `maybe_finalize_broadcast/1` runs per delivery under the row lock, so it asks
   about its own broadcast with `not exists`, never the table-wide subquery.
 - `Broadcaster.resend_failed/1` is the only way back from `sent`. Same rule as a
@@ -327,8 +327,9 @@ footer), with Branding logo/accent. Never rebuild core chrome here or read/write
   that could not be written ends there too). Never render again, and keep `sent_at`.
   `bounced_count` becomes the `bounced` row count, since exhausted rows were
   counted and every one of them reopens.
-- Mask addresses (`EmailVerification.mask_addresses/1`) in anything that reaches
-  a log, `delivery.error` or Oban's job errors: SMTP errors quote the recipient.
+- Pass provider errors through the worker's `masked/1` before a log,
+  `delivery.error` or Oban: they can quote the recipient or a credential.
+  Elsewhere use `EmailVerification.mask_addresses/1`.
 - `increment_broadcast_counter/2` is called by `phoenix_kit_emails` after
   `update_delivery_status/3`; its name and arity are that package's contract.
   Provider events come late and repeatedly: `update_delivery_status/3` keeps their
@@ -409,7 +410,8 @@ there is no default or engine dependency, even for tests.
 
 ## Database & migrations
 
-Read `PhoenixKitNewsletters.Migrations`' moduledoc before changing DDL. The
+Read `PhoenixKitNewsletters.Migrations`' moduledoc before changing DDL. Core's
+`ModuleChain` handles the version marker; an unreadable catalog raises. The
 chain is driven by host `mix phoenix_kit.update` through `migration_module/0`.
 It must work both after historical core migrations and independently on fresh
 installs (core 3.0 no longer creates module tables).
@@ -508,5 +510,5 @@ installs (core 3.0 no longer creates module tables).
   reading pending deliveries must join broadcast status. If one needs a terminal
   status, add `cancelled` with a backfill decision, excluded from bounce counts
   and `non_terminal_broadcast_uuids_query/0`; never reuse `failed`.
-- Large cancellations still wake queued jobs to skip. `Oban.cancel_all_jobs/1`
-  would save that; keep both worker guards for the races.
+- Large cancellations still wake queued jobs to skip. If `Oban.cancel_all_jobs/1`
+  is added, keep both worker guards.

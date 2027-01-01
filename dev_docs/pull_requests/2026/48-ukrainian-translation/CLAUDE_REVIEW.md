@@ -59,3 +59,11 @@ resolves findings 2 and 3. The date columns now have headers of their own ("Да
 
 Finding 1 came back: the new `AGENTS.md` sentence is 6 bytes longer, which made the
 merged file 32770 bytes. The commit after the merge trims another 8.
+
+## Third look, 2027-01-01: on core 3.15.0
+
+Nothing to change. The catalogue is up to date
+(`mix gettext.extract --check-up-to-date`) and `I18nTest` passes. One string on these
+pages was still English in Ukrainian: AM/PM on a site with a 12-hour clock. Core
+3.15.0 translates it, and the pages now use that
+(`dev_docs/reviews/2027-01-01-core-3.15.0/CLAUDE_REVIEW.md`, finding 3).

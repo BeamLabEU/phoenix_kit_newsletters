@@ -83,3 +83,22 @@ It says a wrong `0` leads to a migration "whose rollback drops the tables". That
 true of some modules, but `down/1` here never drops a table, for any target. A
 wrong `0` cost a redundant migration file and a replay of idempotent statements.
 The docs in the code are accurate.
+
+## Second look, 2027-01-01: merged on core 3.15.0
+
+Core 3.15.0 was released on 2026-12-31 with `PhoenixKit.Migrations.ModuleChain`, so
+the PR was merged (`4307945`), right after the commit that raises the floor
+(`fa2faac`). The PR branch itself had not changed since the review above.
+
+`ModuleChain` was read again as released: one `pg_catalog` query, the marker parsed
+as before, and every failure raised as `UnreadableError`.
+
+- Finding 1: resolved. The requirement is `>= 3.15.0 and < 4.0.0` in `mix.exs`,
+  `README.md`, `AGENTS.md` and `CorePinConformanceTest`, which now also rejects 3.14.1.
+- Finding 2: resolved. The test for an unreadable catalog is in
+  `migrations_version_test.exs`.
+- Finding 3: resolved. The `needs_unreleased_core` tag, its exclusion and its comment
+  are gone, so the PR's 10 tests run by default.
+
+What else changed for core 3.15.0:
+`dev_docs/reviews/2027-01-01-core-3.15.0/CLAUDE_REVIEW.md`.

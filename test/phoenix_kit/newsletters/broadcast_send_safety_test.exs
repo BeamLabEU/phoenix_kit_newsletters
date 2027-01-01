@@ -321,6 +321,64 @@ defmodule PhoenixKit.Newsletters.BroadcastSendSafetyTest do
       assert Newsletters.get_broadcast!(broadcast.uuid).status == "sending"
     end
 
+    test "a suspended job counts as waiting" do
+      start_oban()
+      broadcast = sending_broadcast()
+      delivery = pending_delivery(broadcast, "held@example.com")
+
+      {:ok, job} =
+        %{delivery_uuid: delivery.uuid, broadcast_uuid: broadcast.uuid}
+        |> DeliveryWorker.new(schedule_in: 3600)
+        |> Oban.insert()
+
+      Repo.update_all(from(j in Oban.Job, where: j.id == ^job.id), set: [state: "suspended"])
+
+      assert DeliveryWorker.jobs_remaining?(broadcast.uuid)
+      assert Newsletters.repair_stuck_sending_broadcasts() == 0
+      assert Repo.get(Delivery, delivery.uuid).status == "pending"
+    end
+
+    # A host can run a newer Oban on the tables of an older one. Before schema
+    # version 14 the job states have no `suspended`, and Postgres refuses a query
+    # that names it. That stopped the whole tick, scheduled broadcasts included.
+    # The table is swapped inside the test's transaction, because Oban checks its
+    # own tables when it starts, and on a connection that cannot see this one.
+    test "an Oban schema without the suspended state can be asked" do
+      start_oban()
+      Repo.query!("ALTER TABLE oban_jobs RENAME TO oban_jobs_current")
+
+      Repo.query!("""
+      CREATE TYPE pknl_old_job_state AS ENUM
+        ('available', 'scheduled', 'executing', 'retryable', 'completed', 'discarded', 'cancelled')
+      """)
+
+      Repo.query!("""
+      CREATE TABLE oban_jobs (state pknl_old_job_state, worker text, args jsonb)
+      """)
+
+      waiting = sending_broadcast()
+      lost = sending_broadcast()
+      waiting_delivery = pending_delivery(waiting, "waiting@example.com")
+      lost_delivery = pending_delivery(lost, "lost@example.com")
+
+      for {broadcast, state} <- [{waiting, "scheduled"}, {lost, "cancelled"}] do
+        Repo.query!(
+          "INSERT INTO oban_jobs (state, worker, args) VALUES ('#{state}', $1, $2)",
+          [Oban.Worker.to_string(DeliveryWorker), %{"broadcast_uuid" => broadcast.uuid}]
+        )
+      end
+
+      assert {:ok, 0} = Newsletters.process_scheduled_broadcasts()
+
+      assert Repo.get(Delivery, waiting_delivery.uuid).status == "pending"
+      assert Repo.get(Delivery, lost_delivery.uuid).status == "failed"
+    end
+
+    test "the worker's unique rule does not name the suspended state" do
+      %{unique: unique} = DeliveryWorker.new(%{}).changes
+      refute :suspended in unique.states
+    end
+
     test "another broadcast's job does not keep this one waiting" do
       start_oban()
       broadcast = sending_broadcast()

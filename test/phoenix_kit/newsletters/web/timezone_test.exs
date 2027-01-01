@@ -10,6 +10,7 @@ defmodule PhoenixKit.Newsletters.Web.TimezoneTest do
   alias PhoenixKit.Newsletters.Web.Timezone
   alias PhoenixKit.Settings
   alias PhoenixKit.Users.Auth.User
+  alias PhoenixKit.Utils.Date, as: DateUtils
 
   defp socket_with_user(user_assign) do
     %Phoenix.LiveView.Socket{assigns: Map.merge(%{__changed__: %{}}, user_assign)}
@@ -84,6 +85,22 @@ defmodule PhoenixKit.Newsletters.Web.TimezoneTest do
                "3",
                "UTC+03:00"
              ) == "Sends at 20.07.2026 09:58 PM (UTC+03:00) · 20.07.2026 06:58 PM UTC"
+    end
+  end
+
+  describe "format_datetime/2 in the page's language" do
+    test "translates AM/PM and a month name" do
+      Settings.update_setting("date_format", "F j, Y")
+      Settings.update_setting("time_format", "h:i A")
+      at = ~U[2026-07-20 18:58:00Z]
+
+      assert Timezone.format_datetime(at, "3") == "July 20, 2026 09:58 PM"
+
+      # Ukrainian, because Estonian writes PM as English does.
+      Gettext.with_locale(PhoenixKitWeb.Gettext, "uk", fn ->
+        assert Timezone.format_datetime(at, "3") ==
+                 "#{DateUtils.month_name(7)} 20, 2026 09:58 ПП"
+      end)
     end
   end
 

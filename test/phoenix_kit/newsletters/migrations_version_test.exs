@@ -3,18 +3,24 @@ defmodule PhoenixKitNewsletters.MigrationsVersionTest do
   How the chain reads its installed version, through core's
   `PhoenixKit.Migrations.ModuleChain`: a missing table, each marker form, and a
   table without a marker. These are the answers the module's own reader gave
-  before it moved to core, so an installed site reads the same version.
+  before it moved to core, so an installed site reads the same version. What did
+  change: a catalog that cannot be read raises, where the old reader said `0`.
   """
   use PhoenixKitNewsletters.DataCase, async: false
 
+  alias PhoenixKit.Migrations.ModuleChain
   alias PhoenixKitNewsletters.Migrations, as: Chain
   alias PhoenixKitNewsletters.Test.Repo, as: VersionRepo
 
   @moduletag :integration
-  @moduletag :needs_unreleased_core
 
   @prefix "pk_mc_version_test"
   @table "phoenix_kit_newsletters_broadcasts"
+
+  defmodule FailingRepo do
+    def query(_sql, _params, _opts),
+      do: {:error, %DBConnection.ConnectionError{message: "down"}}
+  end
 
   setup do
     VersionRepo.query!("CREATE SCHEMA #{@prefix}")
@@ -55,5 +61,14 @@ defmodule PhoenixKitNewsletters.MigrationsVersionTest do
 
   test "an invalid prefix raises instead of reading 0" do
     assert_raise ArgumentError, fn -> Chain.migrated_version_runtime(prefix: "bad prefix") end
+  end
+
+  # `0` means "not installed", and the updater answers it with a migration.
+  test "an unreadable catalog raises instead of reading 0" do
+    repo = Application.get_env(:phoenix_kit, :repo)
+    Application.put_env(:phoenix_kit, :repo, FailingRepo)
+    on_exit(fn -> Application.put_env(:phoenix_kit, :repo, repo) end)
+
+    assert_raise ModuleChain.UnreadableError, fn -> Chain.migrated_version_runtime() end
   end
 end

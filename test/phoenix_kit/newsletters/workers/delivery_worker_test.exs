@@ -1321,6 +1321,22 @@ defmodule PhoenixKit.Newsletters.Workers.DeliveryWorkerTest do
       refute error =~ "jane.doe"
       assert error =~ "j***@example.com"
     end
+
+    test "a credential quoted by the provider does not reach the delivery row" do
+      broadcast = create_broadcast(%{})
+      delivery = create_delivery(broadcast, create_user())
+
+      DeliveryWorker.handle_failure(
+        delivery.uuid,
+        broadcast.uuid,
+        {401, %{"message" => "Key not found", "api_key" => "s3cr3t-value"}},
+        true
+      )
+
+      error = Repo.get(Delivery, delivery.uuid).error
+      refute error =~ "s3cr3t-value"
+      assert error =~ "Key not found"
+    end
   end
 
   describe "perform/1 — a managed organization" do

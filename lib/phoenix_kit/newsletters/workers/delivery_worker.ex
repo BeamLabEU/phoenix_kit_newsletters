@@ -27,7 +27,13 @@ defmodule PhoenixKit.Newsletters.Workers.DeliveryWorker do
   use Oban.Worker,
     queue: :newsletters_delivery,
     max_attempts: 3,
-    unique: [period: :infinity, keys: [:delivery_uuid], states: :incomplete]
+    unique: [
+      period: :infinity,
+      keys: [:delivery_uuid],
+      # Written out, without `:suspended`: an Oban schema older than version 14 has
+      # no such state, and a query that names it fails (`PhoenixKit.ObanSchema`).
+      states: [:available, :scheduled, :executing, :retryable]
+    ]
 
   require Logger
 
@@ -36,6 +42,7 @@ defmodule PhoenixKit.Newsletters.Workers.DeliveryWorker do
   alias PhoenixKit.Email.ProviderOptions
   alias PhoenixKit.Email.SendProfile
   alias PhoenixKit.Email.SendProfiles
+  alias PhoenixKit.Mailer
   alias PhoenixKit.Modules.Storage
   alias PhoenixKit.Modules.Storage.Manager, as: StorageManager
   alias PhoenixKit.Newsletters
@@ -58,8 +65,6 @@ defmodule PhoenixKit.Newsletters.Workers.DeliveryWorker do
   # about 36 seconds between the first attempt and the last, so a short provider
   # outage would fail everyone it reached, leaving an operator to resend them all.
   @retry_delays [300, 1_800]
-
-  @incomplete_job_states ~w(suspended available scheduled executing retryable)
 
   @impl Oban.Worker
   def backoff(%Oban.Job{attempt: attempt}) do
@@ -208,9 +213,11 @@ defmodule PhoenixKit.Newsletters.Workers.DeliveryWorker do
     end
   end
 
-  # An SMTP error can quote the recipient, and this text reaches the log, the
-  # delivery row and Oban's job errors.
-  defp masked(reason), do: reason |> inspect() |> EmailVerification.mask_addresses()
+  # A provider's error can quote the recipient or the credentials it refused, and
+  # this text reaches the log, the delivery row and Oban's job errors. Core hides
+  # both; the second pass keeps this module's own rule for what an address is.
+  defp masked(reason),
+    do: reason |> Mailer.describe_delivery_error() |> EmailVerification.mask_addresses()
 
   @doc false
   # The provider has the mail, so from here on the job must not fail or retry:
@@ -382,14 +389,16 @@ defmodule PhoenixKit.Newsletters.Workers.DeliveryWorker do
 
   @doc false
   # Whether any job of this broadcast can still run. Through `Oban.Repo`, which
-  # knows the prefix the host keeps Oban's table under.
+  # knows the prefix the host keeps Oban's table under. Asked as "not finished",
+  # so a suspended job counts without being named: an Oban schema older than
+  # version 14 has no such state and fails the query, and the sweep with it.
   def jobs_remaining?(broadcast_uuid) do
     worker = Oban.Worker.to_string(__MODULE__)
 
     Oban.Repo.exists?(
       Oban.config(),
       from(j in Oban.Job,
-        where: j.worker == ^worker and j.state in ^@incomplete_job_states,
+        where: j.worker == ^worker and j.state not in ["completed", "discarded", "cancelled"],
         where: fragment("?->>'broadcast_uuid' = ?", j.args, ^broadcast_uuid)
       )
     )
@@ -677,7 +686,7 @@ defmodule PhoenixKit.Newsletters.Workers.DeliveryWorker do
     |> build_profile_email(broadcast, recipient, html_body, text_body)
     |> maybe_put_list_unsubscribe_headers(broadcast, list_unsubscribe_url)
     |> maybe_put_attachments(attachments)
-    |> PhoenixKit.Mailer.deliver_via_integration(profile.integration_uuid, skip_queue: true)
+    |> Mailer.deliver_via_integration(profile.integration_uuid, skip_queue: true)
   end
 
   @doc false
@@ -856,7 +865,7 @@ defmodule PhoenixKit.Newsletters.Workers.DeliveryWorker do
     |> Swoosh.Email.text_body(text_body)
     |> maybe_put_list_unsubscribe_headers(broadcast, list_unsubscribe_url)
     |> maybe_put_attachments(attachments)
-    |> PhoenixKit.Mailer.deliver_email(skip_queue: true)
+    |> Mailer.deliver_email(skip_queue: true)
   end
 
   @doc false
