@@ -29,7 +29,7 @@ Most source lives under `lib/phoenix_kit/newsletters/`:
 - `migrations.ex`: `PhoenixKitNewsletters.Migrations` versioned chain;
   `expected_schema.ex`: generated manifest exposed through `expected_schema/0`.
 
-Keep core's range `>= 3.14.1 and < 4.0.0` (ecosystem-wide minimum). Do not
+Keep core's range `>= 3.15.0 and < 4.0.0` (ecosystem-wide minimum). Do not
 narrow to one minor with a three-segment `~>` (`CorePinConformanceTest`).
 Raise the floor for a required core API/migration, or when the ecosystem-wide minimum moves.
 `phoenix_kit_templates` is a direct dependency because rendering calls its substitution API.
