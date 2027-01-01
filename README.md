@@ -9,7 +9,7 @@ Add to your `mix.exs`:
 ```elixir
 def deps do
   [
-    {:phoenix_kit_newsletters, "~> 0.12"}
+    {:phoenix_kit_newsletters, "~> 0.13"}
     # During development (before Hex publish):
     # {:phoenix_kit_newsletters, github: "BeamLabEU/phoenix_kit_newsletters"}
   ]

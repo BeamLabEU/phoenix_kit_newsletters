@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.13.0 - 2027-01-01
+
+No migration of its own. Requires PhoenixKit core 3.15.0 or later (`>= 3.15.0 and < 4.0.0`); hosts on an older core stay on 0.12. Read core's 3.15 changelog before updating: its vendored JavaScript has to be reloaded.
+
+### Added
+
+- **Ukrainian (`uk`).** The admin pages, the unsubscribe pages and the preference center are translated.
+
+### Changed
+
+- **An installed version that cannot be read is an error, no longer "not installed".** `mix phoenix_kit.update` took a failed read of this module's version, or a database role without rights on its tables, for a missing install, and wrote a migration for it. The version is now read through core 3.15's `PhoenixKit.Migrations.ModuleChain`: a failed read raises, and a role without rights gets the real version.
+- **Delivery errors are shorter.** The text stored with a failed delivery is cut at 300 characters, and some exceptions are stored by name only. Core's log line for the same failure keeps more.
+- The core floor is 3.15.0, the ecosystem-wide minimum.
+
+### Fixed
+
+- **On a host whose Oban tables are older than schema version 14, one broadcast still sending stopped every scheduled broadcast.** The check for stuck broadcasts named a job state those tables do not have, so the periodic run failed before it reached anything scheduled.
+- **A credential quoted in a provider's error was stored and shown.** It could reach the log, the error on the broadcast's page and Oban's job errors, where only addresses were masked. Credentials are now hidden too. Errors stored by earlier versions are not rewritten.
+- **AM and PM were always in English** on a site with a 12-hour clock. They now follow the page's language.
+
 ## 0.12.0 - 2026-12-27
 
 No migration of its own. Requires PhoenixKit core 3.14.1 or later (`>= 3.14.1 and < 4.0.0`); hosts on an older core stay on 0.11. Core 3.14 has migrations and upgrade notes: read its changelog and run `mix phoenix_kit.update` before the new code serves traffic.
